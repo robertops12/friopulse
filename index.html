@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FríoPulse | Monitorización IoT de cámaras frigoríficas para hostelería</title>
-  <meta name="description" content="FríoPulse evita pérdidas de género por averías de frío. Alertas instantáneas al móvil, informes sanitarios APPCC e instalación limpia sin alterar garantías. Para hostelería y sanidad." />
-  <meta name="keywords" content="monitorización frigorífica, IoT hostelería, alertas temperatura, APPCC, cámaras frigoríficas, congeladores, B2B" />
+  <title>FríoPulse | Monitorización IoT de frío para restaurantes y hoteles en Panamá</title>
+  <meta name="description" content="FríoPulse vigila tus cámaras frigoríficas y congeladores 24/7 con doble dispositivo redundante. Alertas en tiempo real, reportes APPCC y suscripción desde $29.90/mes. Sin servidores locales ni taladrar tus equipos." />
+  <meta name="keywords" content="monitorización frigorífica Panamá, IoT hostelería, alertas temperatura, APPCC, cámaras frigoríficas, congeladores, HORECA, restaurantes, hoteles" />
   <meta name="author" content="FríoPulse" />
   <meta name="theme-color" content="#020617" />
+  <meta name="robots" content="index, follow" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="FríoPulse | Evita pérdidas de género por averías de frío" />
-  <meta property="og:description" content="Monitorización IoT 24/7 de cámaras frigoríficas y congeladores. Alertas en tiempo real, informes APPCC e instalación limpia." />
-  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="FríoPulse" />
+  <meta property="og:title" content="FríoPulse | Si el frío falla de madrugada, tú lo sabes primero" />
+  <meta property="og:description" content="Doble dispositivo redundante por cada equipo de frío. Alertas 24/7 a WhatsApp, reportes APPCC automáticos y una suscripción única en USD." />
+  <meta property="og:locale" content="es_PA" />
 
-  <!-- Favicon (SVG inline) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M7 20 L12 12 L16 18 L20 9 L25 20' fill='none' stroke='%2306b6d4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- Favicon SVG inline -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23020617'/%3E%3Cpath d='M6 21 L12 11 L16 18 L20 8 L26 20' fill='none' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='20' r='2.4' fill='%2334d399'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,36 +26,8 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            brand: {
-              50: '#ecfeff',
-              100: '#cffafe',
-              200: '#a5f3fc',
-              300: '#67e8f9',
-              400: '#22d3ee',
-              500: '#06b6d4',
-              600: '#0891b2',
-              700: '#0e7490',
-              800: '#155e75',
-              900: '#164e63'
-            }
-          },
           fontFamily: {
             sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
-          },
-          keyframes: {
-            'pulse-ring': {
-              '0%': { transform: 'scale(.8)', opacity: '.7' },
-              '80%,100%': { transform: 'scale(2)', opacity: '0' }
-            },
-            'float': {
-              '0%,100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-8px)' }
-            }
-          },
-          animation: {
-            'pulse-ring': 'pulse-ring 2s cubic-bezier(.4,0,.6,1) infinite',
-            'float': 'float 6s ease-in-out infinite'
           }
         }
       }
@@ -65,704 +39,2123 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   <style>
+    /* ============================================================
+       ESTILOS BASE Y UTILIDADES
+       ============================================================ */
     body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
-    ::selection { background: #06b6d4; color: #020617; }
-    /* Grid decorativo de fondo */
+    ::selection { background: #22d3ee; color: #020617; }
+    :focus-visible { outline: 2px solid rgba(34,211,238,.85); outline-offset: 3px; }
+    html { scroll-padding-top: 88px; }
+    section[id], #calculadora { scroll-margin-top: 88px; }
+
     .bg-grid {
       background-image:
-        linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px);
-      background-size: 48px 48px;
+        linear-gradient(to right, rgba(148,163,184,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,.06) 1px, transparent 1px);
+      background-size: 52px 52px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
     }
-    /* Reveal on scroll */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .glow-cyan {
+      background: radial-gradient(closest-side, rgba(34,211,238,.16), transparent);
+    }
+    .glow-emerald {
+      background: radial-gradient(closest-side, rgba(52,211,153,.12), transparent);
+    }
+
+    /* Revelado suave al hacer scroll (la clase la añade JS) */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
-    /* Scrollbar sutil */
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
-    html { -webkit-tap-highlight-color: transparent; }
+
+    /* Navbar al hacer scroll */
+    #navbar.is-scrolled {
+      background: rgba(2,6,23,.88);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-color: rgba(30,41,59,.85);
+      box-shadow: 0 12px 40px -20px rgba(0,0,0,.8);
+    }
+
+    /* Badges de estado de la demo */
+    .status-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .4rem .8rem; border-radius: 9999px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .035em; text-transform: uppercase;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: color .3s, background-color .3s, border-color .3s;
+    }
+    .status-dot { width: .45rem; height: .45rem; border-radius: 9999px; background: currentColor; box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+    .status-normal   { color: #6ee7b7; background: rgba(16,185,129,.1);  border-color: rgba(16,185,129,.28); }
+    .status-warning  { color: #fcd34d; background: rgba(245,158,11,.1);  border-color: rgba(245,158,11,.3); }
+    .status-critical { color: #fda4af; background: rgba(244,63,94,.12);  border-color: rgba(244,63,94,.32); }
+    .status-redundant{ color: #67e8f9; background: rgba(34,211,238,.1);  border-color: rgba(34,211,238,.3); }
+    .status-critical .status-dot { animation: pulseDot 1.4s ease-in-out infinite; }
+    .status-warning .status-dot  { animation: pulseDot 2s ease-in-out infinite; }
+
+    /* Nodos de la demo */
+    .node-dot { width: .55rem; height: .55rem; border-radius: 9999px; background: currentColor; }
+    .node-online  { color: #34d399; }
+    .node-offline { color: #fb7185; }
+    .node-standby { color: #64748b; }
+
+    /* Burbuja de alerta estilo notificación */
+    .alert-bubble { border-radius: 1rem; padding: .9rem 1rem; border: 1px solid; transition: background-color .3s, border-color .3s; }
+    .alert-normal    { background: rgba(6,78,59,.25);  border-color: rgba(16,185,129,.25); }
+    .alert-warning   { background: rgba(120,53,15,.25); border-color: rgba(245,158,11,.3); }
+    .alert-critical  { background: rgba(127,29,29,.28); border-color: rgba(244,63,94,.35); }
+    .alert-redundant { background: rgba(21,94,117,.22); border-color: rgba(34,211,238,.28); }
+
+    /* Inputs del formulario */
+    .field {
+      width: 100%; border-radius: .75rem; border: 1px solid #1e293b;
+      background: rgba(2,6,23,.7); padding: .8rem 1rem; font-size: .875rem; color: #f1f5f9;
+      outline: none; transition: border-color .2s, box-shadow .2s, background-color .2s;
+    }
+    .field::placeholder { color: #64748b; }
+    .field:hover { border-color: #334155; }
+    .field:focus { border-color: rgba(34,211,238,.7); box-shadow: 0 0 0 3px rgba(34,211,238,.15); background: rgba(2,6,23,.9); }
+    .field option { background: #0f172a; color: #e2e8f0; }
+    .input-error { border-color: #fb7185 !important; box-shadow: 0 0 0 3px rgba(244,63,94,.12) !important; }
+
+    /* Selector de escenario */
+    .scenario-tab { border-radius: .7rem; padding: .6rem .75rem; font-size: .78rem; font-weight: 600; color: #94a3b8; transition: background-color .2s, color .2s, box-shadow .2s; text-align: left; }
+    .scenario-tab:hover { background: rgba(30,41,59,.7); color: #e2e8f0; }
+    .scenario-tab.is-active { background: rgba(34,211,238,.1); color: #67e8f9; box-shadow: inset 0 0 0 1px rgba(34,211,238,.35); }
+
+    /* Slider de la calculadora */
+    .calc-range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 9999px; outline: none;
+      background: linear-gradient(to right, #22d3ee 0%, #22d3ee var(--fill, 0%), #1e293b var(--fill, 0%), #1e293b 100%); }
+    .calc-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 9999px;
+      background: #f8fafc; border: 5px solid #06b6d4; box-shadow: 0 0 0 4px rgba(34,211,238,.15); cursor: pointer; }
+    .calc-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 9999px; background: #f8fafc; border: 5px solid #06b6d4;
+      box-shadow: 0 0 0 4px rgba(34,211,238,.15); cursor: pointer; }
+
+    /* Acordeón FAQ */
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; }
+
+    /* Pasos de instalación: alinea las etiquetas al pie de cada tarjeta */
+    #instalacion article { display: flex; flex-direction: column; }
+    #instalacion article > span:last-child { align-self: flex-start; margin-top: auto; }
+
+    /* Modal */
+    .modal-panel { animation: modalIn .22s ease-out; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+    @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .float-slow { animation: floatY 7s ease-in-out infinite; }
+
+    /* Formulario resaltado al aplicar la calculadora */
+    @keyframes flashRing {
+      0% { box-shadow: 0 0 0 0 rgba(34,211,238,.5); }
+      100% { box-shadow: 0 0 0 16px rgba(34,211,238,0); }
+    }
+    .flash-highlight { animation: flashRing 1.2s ease-out 2; }
+
+    /* Scrollbar del modal */
+    .nice-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .nice-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .float-slow { animation: none; }
+      * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+    }
   </style>
 </head>
 
-<body class="bg-slate-950 text-slate-300 antialiased selection:bg-cyan-500/30">
+<body class="bg-slate-950 text-slate-300 antialiased selection:bg-cyan-400 selection:text-slate-950">
 
-  <!-- ============ NAVBAR ============ -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
-    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-16 sm:h-20 items-center justify-between">
+<!-- ============================================================
+     01. NAVBAR FIJA
+     ============================================================ -->
+<header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between lg:h-[72px]">
 
-        <!-- Logo -->
-        <a href="#inicio" class="flex items-center gap-2.5 group">
-          <span class="relative grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 shadow-lg shadow-cyan-500/20">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 15 L7 8 L11 14 L15 5 L21 15" />
-            </svg>
-          </span>
-          <span class="text-xl font-extrabold tracking-tight text-white">
-            Frío<span class="text-cyan-400">Pulse</span>
-          </span>
+      <!-- Logo -->
+      <a href="#inicio" class="group flex items-center gap-2.5" aria-label="FríoPulse — inicio">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 text-slate-950 shadow-lg shadow-cyan-500/20 transition-transform duration-300 group-hover:scale-105">
+          <i class="fa-solid fa-temperature-low text-[15px]" aria-hidden="true"></i>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-white">Frío<span class="text-cyan-400">Pulse</span></span>
+      </a>
+
+      <!-- Navegación desktop -->
+      <nav class="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Navegación principal">
+        <a href="#como-funciona" class="text-sm font-medium text-slate-400 transition-colors hover:text-cyan-300">Cómo funciona</a>
+        <a href="#instalacion" class="text-sm font-medium text-slate-400 transition-colors hover:text-cyan-300">Instalación</a>
+        <a href="#demo" class="text-sm font-medium text-slate-400 transition-colors hover:text-cyan-300">Demo en vivo</a>
+        <a href="#precios" class="text-sm font-medium text-slate-400 transition-colors hover:text-cyan-300">Precios</a>
+        <a href="#faq" class="text-sm font-medium text-slate-400 transition-colors hover:text-cyan-300">FAQ</a>
+      </nav>
+
+      <!-- CTAs desktop -->
+      <div class="hidden items-center gap-3 lg:flex">
+        <a href="#demo" class="inline-flex items-center gap-2 rounded-xl border border-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300">
+          <i class="fa-solid fa-play text-[10px] text-cyan-400" aria-hidden="true"></i>
+          Probar demo
         </a>
-
-        <!-- Enlaces desktop -->
-        <div class="hidden lg:flex items-center gap-1">
-          <a href="#como-funciona" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Cómo funciona</a>
-          <a href="#beneficios" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Beneficios</a>
-          <a href="#precios" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Precios</a>
-          <a href="#contacto" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Contacto</a>
-        </div>
-
-        <!-- CTA + Hamburger -->
-        <div class="flex items-center gap-3">
-          <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:shadow-cyan-500/40 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-950">
-            Solicitar Demo
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <button id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/10">
-            <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-            <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
+        <a href="#contacto" class="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/15 transition-all hover:bg-cyan-300 hover:shadow-cyan-400/25">
+          Solicitar instalación
+          <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </a>
       </div>
 
-      <!-- Menú móvil -->
-      <div id="mobile-menu" class="lg:hidden hidden pb-4">
-        <div class="mx-1 mt-2 space-y-1 rounded-2xl border border-white/10 bg-slate-900/95 p-3 backdrop-blur">
-          <a href="#como-funciona" class="block rounded-lg px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5">Cómo funciona</a>
-          <a href="#beneficios" class="block rounded-lg px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5">Beneficios</a>
-          <a href="#precios" class="block rounded-lg px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5">Precios</a>
-          <a href="#contacto" class="block rounded-lg px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/5">Contacto</a>
-          <a href="#contacto" class="mt-1 block rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-3 text-center text-sm font-semibold text-slate-950">Solicitar Demo</a>
-        </div>
+      <!-- Botón menú móvil -->
+      <button id="mobile-menu-btn" type="button" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-800 text-slate-200 transition-colors hover:border-cyan-400/50 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu" class="hidden border-t border-slate-800/80 bg-slate-950/95 backdrop-blur-xl lg:hidden">
+    <nav class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6" aria-label="Navegación móvil">
+      <a href="#como-funciona" class="block rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-300">Cómo funciona</a>
+      <a href="#instalacion" class="block rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-300">Instalación</a>
+      <a href="#demo" class="block rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-300">Demo en vivo</a>
+      <a href="#precios" class="block rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-300">Precios</a>
+      <a href="#faq" class="block rounded-lg px-3 py-3 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-300">FAQ</a>
+      <div class="grid gap-2 pt-3">
+        <a href="#demo" class="flex items-center justify-center gap-2 rounded-xl border border-slate-800 px-4 py-3 text-sm font-semibold text-slate-200">
+          <i class="fa-solid fa-play text-[10px] text-cyan-400" aria-hidden="true"></i> Probar demo
+        </a>
+        <a href="#contacto" class="flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950">
+          Solicitar instalación <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </a>
       </div>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- ============ HERO ============ -->
-    <section id="inicio" class="relative overflow-hidden pt-28 sm:pt-36 pb-20 sm:pb-28 bg-grid">
-      <!-- Resplandores -->
-      <div class="pointer-events-none absolute -top-40 -left-40 h-[32rem] w-[32rem] rounded-full bg-cyan-500/20 blur-[120px]"></div>
-      <div class="pointer-events-none absolute top-20 -right-40 h-[32rem] w-[32rem] rounded-full bg-emerald-500/20 blur-[120px]"></div>
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950 to-transparent"></div>
+<main>
 
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
+  <!-- ============================================================
+       02. HERO — DOLOR, PROPUESTA DE VALOR Y PRUEBA SOCIAL
+       ============================================================ -->
+  <section id="inicio" class="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-40 lg:pb-24">
+    <div class="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[860px] -translate-x-1/2 glow-cyan blur-2xl" aria-hidden="true"></div>
 
-          <!-- Copy -->
-          <div class="reveal text-center lg:text-left">
-            <span class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
-              <span class="relative flex h-2 w-2">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-cyan-400"></span>
-              </span>
-              Monitorización IoT 24/7
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
+
+        <!-- Copy -->
+        <div data-reveal>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
             </span>
-
-            <h1 class="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Evita perder miles de euros
-              <span class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent"> por una avería de frío</span>
-            </h1>
-
-            <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-400 lg:mx-0">
-              FríoPulse vigila la temperatura de tus cámaras frigoríficas y congeladores en tiempo real.
-              Si algo falla, <strong class="font-semibold text-slate-200">te avisa al móvil al instante</strong> para que salves el género antes de que sea tarde.
-            </p>
-
-            <div class="mt-9 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
-              <a href="#contacto" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-7 py-4 text-base font-semibold text-slate-950 shadow-xl shadow-cyan-500/25 transition hover:shadow-cyan-500/40 hover:brightness-110 sm:w-auto">
-                Solicitar Demo Gratis
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <a href="#como-funciona" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-7 py-4 text-base font-semibold text-slate-200 transition hover:bg-white/10 sm:w-auto">
-                Ver cómo funciona
-              </a>
-            </div>
-
-            <!-- Estadísticas -->
-            <dl class="mt-12 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
-              <div>
-                <dt class="text-2xl font-extrabold text-white sm:text-3xl">-92%</dt>
-                <dd class="mt-1 text-xs font-medium text-slate-400 sm:text-sm">Pérdidas de género</dd>
-              </div>
-              <div>
-                <dt class="text-2xl font-extrabold text-white sm:text-3xl">60 s</dt>
-                <dd class="mt-1 text-xs font-medium text-slate-400 sm:text-sm">Aviso al móvil</dd>
-              </div>
-              <div>
-                <dt class="text-2xl font-extrabold text-white sm:text-3xl">24/7</dt>
-                <dd class="mt-1 text-xs font-medium text-slate-400 sm:text-sm">Vigilancia continua</dd>
-              </div>
-            </dl>
+            Monitorización IoT · HORECA Panamá
           </div>
 
-          <!-- Visual: tarjeta de alerta -->
-          <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none">
-            <div class="relative rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-black/50 backdrop-blur">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2 text-sm font-semibold text-slate-200">
-                  <span class="h-2.5 w-2.5 rounded-full bg-red-500"></span>
-                  Alerta de temperatura
-                </div>
-                <span class="text-xs text-slate-500">hace 12 s</span>
-              </div>
+          <h1 class="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+            Si el compresor falla a las 3 a.m., tú lo sabes
+            <span class="bg-gradient-to-r from-cyan-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent"> antes de perder la mercancía.</span>
+          </h1>
 
-              <div class="mt-5 rounded-2xl border border-red-500/20 bg-red-500/5 p-5">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-5xl font-extrabold tracking-tight text-red-400">+9,4</span>
-                  <span class="text-xl font-semibold text-red-400/80">°C</span>
-                </div>
-                <p class="mt-1 text-sm text-slate-400">Cámara 01 · Cocina principal</p>
-                <p class="mt-3 text-sm text-slate-300">Temperatura por encima del límite crítico (4 °C). <span class="font-semibold text-red-300">Actúa ahora.</span></p>
-              </div>
-
-              <div class="mt-4 space-y-3">
-                <div class="flex items-center justify-between rounded-xl border border-white/5 bg-white/5 px-4 py-3">
-                  <span class="text-sm text-slate-300">Congelador 02</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400">
-                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>-18,6 °C
-                  </span>
-                </div>
-                <div class="flex items-center justify-between rounded-xl border border-white/5 bg-white/5 px-4 py-3">
-                  <span class="text-sm text-slate-300">Cámara 03 (Bodega)</span>
-                  <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400">
-                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>2,1 °C
-                  </span>
-                </div>
-              </div>
-
-              <div class="mt-5 flex items-center gap-3 rounded-2xl border border-cyan-500/20 bg-gradient-to-r from-cyan-500/10 to-emerald-500/10 px-4 py-3">
-                <span class="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cyan-500/20">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-                  <span class="absolute inset-0 animate-pulse-ring rounded-full bg-cyan-400/40"></span>
-                </span>
-                <p class="text-sm text-slate-200">Notificación enviada a <span class="font-semibold text-white">Carlos (gerente)</span></p>
-              </div>
-            </div>
-
-            <!-- Etiqueta flotante -->
-            <div class="absolute -bottom-5 -left-4 hidden animate-float rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur sm:block">
-              <p class="text-xs font-medium text-slate-400">Género salvado hoy</p>
-              <p class="text-lg font-extrabold text-emerald-400">1.840 €</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CÓMO FUNCIONA ============ -->
-    <section id="como-funciona" class="relative border-t border-white/5 bg-slate-950 py-20 sm:py-28">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-3xl text-center">
-          <span class="text-sm font-semibold uppercase tracking-widest text-cyan-400">Cómo funciona</span>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            De la avería a la alerta en tu móvil en 3 pasos
-          </h2>
-          <p class="mt-4 text-lg text-slate-400">
-            Sin cables complicados ni obras. Un sensor, una nube y tus datos siempre a salvo.
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            FríoPulse vigila tus cámaras frigoríficas y congeladores 24/7 con <strong class="font-semibold text-slate-200">doble dispositivo redundante</strong>. Si la temperatura se sale de rango —por avería, puerta abierta o corte de red— recibes una alerta en tu WhatsApp con la cámara, la hora y la acción recomendada. Sin servidores locales. Sin taladrar tus equipos.
           </p>
-        </div>
 
-        <div class="relative mt-16">
-          <!-- Línea conectora (desktop) -->
-          <div class="pointer-events-none absolute left-0 right-0 top-10 hidden h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent lg:block"></div>
-
-          <ol class="grid gap-8 lg:grid-cols-3 lg:gap-6">
-
-            <!-- Paso 1 -->
-            <li class="reveal relative">
-              <div class="flex flex-col items-center text-center lg:items-center">
-                <div class="relative z-10 grid h-20 w-20 place-items-center rounded-2xl border border-white/10 bg-slate-900 shadow-lg">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-                  <span class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-emerald-500 text-sm font-bold text-slate-950">1</span>
-                </div>
-                <h3 class="mt-6 text-xl font-bold text-white">El compresor falla o sube la temperatura</h3>
-                <p class="mt-3 text-slate-400">
-                  Una avería eléctrica, una puerta mal cerrada o un gas refrigerante bajo hacen que la cámara se caliente.
-                  FríoPulse lo detecta al segundo.
-                </p>
-              </div>
-            </li>
-
-            <!-- Paso 2 -->
-            <li class="reveal relative">
-              <div class="flex flex-col items-center text-center">
-                <div class="relative z-10 grid h-20 w-20 place-items-center rounded-2xl border border-white/10 bg-slate-900 shadow-lg">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><path d="M12 20h.01"/></svg>
-                  <span class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-emerald-500 text-sm font-bold text-slate-950">2</span>
-                </div>
-                <h3 class="mt-6 text-xl font-bold text-white">El dispositivo IoT procesa y transmite</h3>
-                <p class="mt-3 text-slate-400">
-                  El sensor envía la lectura a nuestra nube mediante red móvil o Wi-Fi.
-                  Sin servidores locales ni mantenimiento informático por tu parte.
-                </p>
-              </div>
-            </li>
-
-            <!-- Paso 3 -->
-            <li class="reveal relative">
-              <div class="flex flex-col items-center text-center">
-                <div class="relative z-10 grid h-20 w-20 place-items-center rounded-2xl border border-white/10 bg-slate-900 shadow-lg">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-                  <span class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-emerald-500 text-sm font-bold text-slate-950">3</span>
-                </div>
-                <h3 class="mt-6 text-xl font-bold text-white">Alerta instantánea al móvil</h3>
-                <p class="mt-3 text-slate-400">
-                  Recibes un aviso push, SMS o llamada automática. Llegas a tiempo, arreglas la avería
-                  y <span class="font-semibold text-emerald-400">evitas la pérdida de género</span>.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BENEFICIOS ============ -->
-    <section id="beneficios" class="relative border-t border-white/5 py-20 sm:py-28">
-      <div class="pointer-events-none absolute top-1/3 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[140px]"></div>
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-3xl text-center">
-          <span class="text-sm font-semibold uppercase tracking-widest text-emerald-400">Beneficios</span>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Pensado para hostelería y sanidad
-          </h2>
-          <p class="mt-4 text-lg text-slate-400">
-            Protege tu inversión en género, cumple la normativa y duerme tranquilo.
-          </p>
-        </div>
-
-        <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-          <!-- Card 1 -->
-          <div class="reveal group rounded-2xl border border-white/10 bg-slate-900/50 p-7 transition hover:border-cyan-500/40 hover:bg-slate-900">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-cyan-500/10 text-cyan-400 transition group-hover:bg-cyan-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Alertas tempranas y accionables</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              Avisos en menos de 60 segundos por push, SMS, email o llamada. Umbrales personalizables por cámara y horario.
-            </p>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="reveal group rounded-2xl border border-white/10 bg-slate-900/50 p-7 transition hover:border-emerald-500/40 hover:bg-slate-900">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-500/10 text-emerald-400 transition group-hover:bg-emerald-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13l2 2 4-4"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Informes sanitarios APPCC</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              Registro continuo y trazable de temperaturas listo para inspecciones. Genera informes automáticos en PDF para tu cumplimiento sanitario.
-            </p>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="reveal group rounded-2xl border border-white/10 bg-slate-900/50 p-7 transition hover:border-cyan-500/40 hover:bg-slate-900">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-cyan-500/10 text-cyan-400 transition group-hover:bg-cyan-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Instalación limpia, sin obras</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              Sensor inalámbrico colocado en minutos. No interferimos en la refrigeración ni <span class="font-semibold text-slate-200">alteramos las garantías</span> de tus equipos.
-            </p>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="reveal group rounded-2xl border border-white/10 bg-slate-900/50 p-7 transition hover:border-emerald-500/40 hover:bg-slate-900">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-500/10 text-emerald-400 transition group-hover:bg-emerald-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Menos mermas, más margen</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              Una sola avería evitada paga años de servicio. Recupera el control sobre tu stock y reduce pérdidas imprevistas.
-            </p>
-          </div>
-
-          <!-- Card 5 -->
-          <div class="reveal group rounded-2xl border border-white/10 bg-slate-900/50 p-7 transition hover:border-cyan-500/40 hover:bg-slate-900">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-cyan-500/10 text-cyan-400 transition group-hover:bg-cyan-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Panel en la nube</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              Consulta todas tus cámaras desde cualquier dispositivo, revisa históricos y gráficas, y controla varias sedes desde un único panel.
-            </p>
-          </div>
-
-          <!-- Card 6 -->
-          <div class="reveal group rounded-2xl border border-white/10 bg-slate-900/50 p-7 transition hover:border-emerald-500/40 hover:bg-slate-900">
-            <div class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-500/10 text-emerald-400 transition group-hover:bg-emerald-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Soporte humano cercano</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              Acompañamiento en la puesta en marcha y soporte técnico real. Te ayudamos a configurar umbrales y avisos según tu operativa.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PRECIOS ============ -->
-    <section id="precios" class="relative border-t border-white/5 bg-slate-950 py-20 sm:py-28">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-3xl text-center">
-          <span class="text-sm font-semibold uppercase tracking-widest text-cyan-400">Precios transparentes</span>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Sin sorpresas. Todo en euros.
-          </h2>
-          <p class="mt-4 text-lg text-slate-400">
-            Una instalación única y una suscripción mensual que baja cuando creces.
-          </p>
-        </div>
-
-        <div class="mt-16 grid gap-8 lg:grid-cols-2 lg:items-stretch">
-
-          <!-- Kit Llave en Mano -->
-          <div class="reveal flex flex-col rounded-3xl border border-white/10 bg-slate-900/50 p-8 transition hover:border-white/20">
-            <div class="flex items-center gap-3">
-              <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-slate-200">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
-              </span>
-              <h3 class="text-xl font-bold text-white">Kit Llave en Mano</h3>
-            </div>
-            <p class="mt-3 text-sm text-slate-400">Hardware + puesta en marcha. Un pago único y listo.</p>
-            <div class="mt-6 flex items-end gap-1">
-              <span class="text-5xl font-extrabold tracking-tight text-white">150 €</span>
-              <span class="mb-1.5 text-sm text-slate-400">/ instalación única</span>
-            </div>
-            <ul class="mt-8 space-y-3 text-sm text-slate-300">
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sensor IoT inalámbrico</li>
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Configuración y alta en la plataforma</li>
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Instalación limpia, sin obras ni cables</li>
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sin alterar garantías del equipo</li>
-            </ul>
-            <a href="#contacto" class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#demo" class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-cyan-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-cyan-500/20 transition-all hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-cyan-400/30">
+              <i class="fa-solid fa-play text-xs" aria-hidden="true"></i>
+              Probar demo interactiva
+              <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+            </a>
+            <a href="#contacto" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-700 bg-slate-900/50 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-cyan-400/50 hover:bg-slate-900">
+              <i class="fa-regular fa-calendar-check text-cyan-400" aria-hidden="true"></i>
               Solicitar instalación
             </a>
           </div>
 
-          <!-- Suscripción SaaS (destacado) -->
-          <div class="reveal relative flex flex-col rounded-3xl border border-cyan-500/40 bg-gradient-to-b from-cyan-500/10 to-slate-900/60 p-8 shadow-2xl shadow-cyan-500/10">
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-1 text-xs font-bold uppercase tracking-wider text-slate-950">
-              El más recomendado
-            </span>
-            <div class="flex items-center gap-3">
-              <span class="grid h-11 w-11 place-items-center rounded-xl bg-cyan-500/15 text-cyan-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
-              </span>
-              <h3 class="text-xl font-bold text-white">Suscripción SaaS</h3>
+          <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-xs font-medium text-slate-400">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> Instalación no invasiva</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> Hardware incluido</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i> Reportes APPCC automáticos</li>
+          </ul>
+
+          <div class="mt-9 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-800/80 pt-6">
+            <div>
+              <div class="text-2xl font-extrabold tracking-tight text-white">24/7</div>
+              <div class="mt-0.5 text-[11px] uppercase tracking-wider text-slate-500">Lectura continua</div>
             </div>
-            <p class="mt-3 text-sm text-slate-400">Cloud, alertas y panel de control. Cancela cuando quieras.</p>
-
-            <div class="mt-6">
-              <div class="flex items-end gap-1">
-                <span class="text-5xl font-extrabold tracking-tight text-white">19,90 €</span>
-                <span class="mb-1.5 text-sm text-slate-400">/mes · 1ª nevera</span>
-              </div>
-              <p class="mt-3 inline-flex items-center gap-2 rounded-lg bg-emerald-500/10 px-3 py-1.5 text-sm font-semibold text-emerald-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7 7 7-7"/></svg>
-                14,90 €/mes a partir de la 2ª nevera
-              </p>
+            <div class="border-l border-slate-800/80 pl-4">
+              <div class="text-2xl font-extrabold tracking-tight text-white">&lt;60 s</div>
+              <div class="mt-0.5 text-[11px] uppercase tracking-wider text-slate-500">Aviso al móvil</div>
             </div>
-
-            <ul class="mt-8 space-y-3 text-sm text-slate-200">
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Monitorización en la nube 24/7</li>
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Alertas ilimitadas (push, SMS, email)</li>
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Informes sanitarios y APPCC en PDF</li>
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Histórico de temperaturas y gráficas</li>
-              <li class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Usuarios y sedes sin coste extra</li>
-            </ul>
-
-            <a href="#contacto" class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110">
-              Solicitar Demo
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <div class="border-l border-slate-800/80 pl-4">
+              <div class="text-2xl font-extrabold tracking-tight text-white">2<span class="text-cyan-400">×</span></div>
+              <div class="mt-0.5 text-[11px] uppercase tracking-wider text-slate-500">Nodos por equipo</div>
+            </div>
           </div>
         </div>
 
-        <p class="reveal mt-8 text-center text-sm text-slate-500">
-          Precios sin IVA. Sin permanencia. La suscripción incluye actualizaciones y soporte.
+        <!-- Mock de panel en vivo -->
+        <div class="relative mx-auto mb-12 w-full max-w-md lg:mb-6 lg:max-w-none" data-reveal>
+          <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-cyan-500/10 via-transparent to-emerald-500/10 blur-xl" aria-hidden="true"></div>
+
+          <div class="relative rounded-3xl border border-slate-800/90 bg-gradient-to-b from-slate-900/90 to-slate-950 p-1 shadow-2xl shadow-slate-950/60">
+            <div class="rounded-[1.35rem] border border-slate-800/60 bg-slate-950/80 p-5 sm:p-6">
+
+              <!-- Cabecera del panel -->
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Panel FríoPulse</p>
+                  <p class="mt-1 text-sm font-semibold text-white">Casa Panamá · Ciudad de Panamá</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span> En vivo
+                </span>
+              </div>
+
+              <!-- Equipos -->
+              <div class="mt-5 space-y-2.5">
+                <div class="flex items-center justify-between rounded-xl border border-slate-800/70 bg-slate-900/50 px-3.5 py-3">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-8 w-8 place-items-center rounded-lg bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-drumstick-bite text-xs" aria-hidden="true"></i></span>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-200">Cámara de Carnes</p>
+                      <p class="text-[10px] text-slate-500">Objetivo ≤ -15 °C</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-base font-bold tabular-nums text-white">-18.2 °C</p>
+                    <p class="text-[10px] font-semibold text-emerald-400">Estable</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl border border-slate-800/70 bg-slate-900/50 px-3.5 py-3">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-8 w-8 place-items-center rounded-lg bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-bottle-water text-xs" aria-hidden="true"></i></span>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-200">Lácteos y Bebidas</p>
+                      <p class="text-[10px] text-slate-500">Objetivo +2 a +6 °C</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-base font-bold tabular-nums text-white">+3.1 °C</p>
+                    <p class="text-[10px] font-semibold text-emerald-400">Estable</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl border border-slate-800/70 bg-slate-900/50 px-3.5 py-3">
+                  <div class="flex items-center gap-3">
+                    <span class="grid h-8 w-8 place-items-center rounded-lg bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-fish text-xs" aria-hidden="true"></i></span>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-200">Congelador de Mariscos</p>
+                      <p class="text-[10px] text-slate-500">Objetivo ≤ -18 °C</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-base font-bold tabular-nums text-white">-20.4 °C</p>
+                    <p class="text-[10px] font-semibold text-emerald-400">Estable</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Franja de redundancia -->
+              <div class="mt-4 flex items-center gap-2 rounded-xl border border-slate-800/70 bg-slate-900/30 px-3 py-2.5">
+                <span class="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Nodo A</span>
+                <span class="text-[9px] uppercase tracking-wider text-slate-600">RS485</span>
+                <span class="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Nodo B</span>
+                <span class="ml-auto flex items-center gap-1.5 text-[10px] text-slate-500"><i class="fa-solid fa-cloud-arrow-up text-cyan-400/80" aria-hidden="true"></i> MQTT cifrado</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Tarjeta flotante estilo WhatsApp -->
+          <div class="float-slow absolute -bottom-20 -left-3 w-64 rounded-2xl border border-emerald-400/20 bg-slate-900/95 p-3.5 shadow-2xl shadow-slate-950/70 backdrop-blur sm:-left-6">
+            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+              <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> FríoPulse · ahora
+            </div>
+            <p class="mt-2 text-xs font-semibold text-slate-100">Todo bajo control</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-slate-400">3 equipos monitorizados con doble nodo. Próxima lectura en 4 s.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03. FRANJA DE CONFIANZA TÉCNICA
+       ============================================================ -->
+  <section class="border-y border-slate-800/60 bg-slate-900/20 py-5" aria-label="Tecnología y garantías">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-x-9 gap-y-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-microchip text-cyan-400" aria-hidden="true"></i> RS485 Modbus RTU</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-cyan-400" aria-hidden="true"></i> MQTT cifrado</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-server text-cyan-400" aria-hidden="true"></i> Carril DIN</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-certificate text-cyan-400" aria-hidden="true"></i> Electrónica CE</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-cyan-400" aria-hidden="true"></i> Sin taladrar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04. COMPARATIVA — FRÍOPULSE VS. SISTEMAS TRADICIONALES
+       ============================================================ -->
+  <section id="comparativa" class="relative py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">La diferencia que evita la merma</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Menos inversión. Menos puntos ciegos.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">Los sistemas tradicionales te venden hardware, servidores y licencias. FríoPulse te vende tranquilidad operativa: una cuota mensual, doble nodo redundante y alertas que sí llegan cuando nadie está en el local.</p>
+      </div>
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-2" data-reveal>
+        <!-- Tradicional -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/30 p-6 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-slate-800 text-slate-500"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></span>
+            <div>
+              <h3 class="text-base font-bold text-slate-300">Sistema tradicional</h3>
+              <p class="text-xs text-slate-500">Hardware + servidor local + licencias</p>
+            </div>
+          </div>
+          <ul class="mt-6 space-y-3.5 text-sm text-slate-400">
+            <li class="flex gap-3"><i class="fa-solid fa-xmark mt-0.5 text-rose-400/80" aria-hidden="true"></i><span>Inversión inicial de cientos o miles de dólares en equipos y servidores.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-xmark mt-0.5 text-rose-400/80" aria-hidden="true"></i><span>Un solo sensor por cámara: si falla, el negocio se queda ciego.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-xmark mt-0.5 text-rose-400/80" aria-hidden="true"></i><span>Instalación invasiva con taladros y riesgo para la garantía del fabricante.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-xmark mt-0.5 text-rose-400/80" aria-hidden="true"></i><span>Alarmas que dependen de un PC encendido o de que alguien esté en el local.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-xmark mt-0.5 text-rose-400/80" aria-hidden="true"></i><span>Registros manuales y papeleo para las inspecciones sanitarias.</span></li>
+          </ul>
+        </div>
+
+        <!-- FríoPulse -->
+        <div class="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/[0.07] via-slate-900/50 to-emerald-400/[0.05] p-6 shadow-xl shadow-cyan-950/30 sm:p-8">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true"></div>
+          <div class="relative flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400 text-slate-950"><i class="fa-solid fa-temperature-low" aria-hidden="true"></i></span>
+            <div>
+              <h3 class="text-base font-bold text-white">FríoPulse</h3>
+              <p class="text-xs text-cyan-300/80">Suscripción única · doble nodo</p>
+            </div>
+            <span class="ml-auto hidden rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 sm:inline-flex">Recomendado</span>
+          </div>
+          <ul class="relative mt-6 space-y-3.5 text-sm text-slate-300">
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i><span><strong class="font-semibold text-white">Desde $29.90/mes</strong> todo incluido, sin gran desembolso inicial de hardware.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i><span><strong class="font-semibold text-white">Doble dispositivo redundante</strong> por cada equipo de frío.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i><span>Instalación limpia en carril DIN, sin taladrar la cámara ni alterar garantías.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i><span>Alertas MQTT 24/7 a WhatsApp, correo y panel web. Sin servidores locales.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i><span>Reportes de trazabilidad APPCC listos para auditoría, sin papeleo manual.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/40 px-6 py-5 sm:flex-row" data-reveal>
+        <p class="flex items-start gap-3 text-sm text-slate-400 sm:items-center">
+          <i class="fa-solid fa-shield-halved mt-0.5 text-cyan-400 sm:mt-0" aria-hidden="true"></i>
+          <span>La diferencia no es solo el precio: es <strong class="font-semibold text-slate-200">no quedarte ciego</strong> cuando más te necesitan.</span>
+        </p>
+        <a href="#precios" class="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-cyan-400 transition-colors hover:text-cyan-300">
+          Ver precios <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       05. CÓMO FUNCIONA — ARQUITECTURA Y FIABILIDAD DEL HARDWARE
+       ============================================================ -->
+  <section id="como-funciona" class="relative border-t border-slate-800/60 bg-slate-900/20 py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">Cómo funciona</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Trazabilidad de frío con respaldo real.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">Cada equipo de frío lleva dos nodos independientes que se sincronizan por bus RS485. Si uno falla, el otro sigue midiendo, registrando y avisando. Sin interrupciones, sin puntos ciegos.</p>
+      </div>
+
+      <!-- Pasos -->
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <div class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-5 transition-colors hover:border-cyan-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold tracking-[0.2em] text-slate-600">01</span>
+          </div>
+          <h3 class="mt-4 text-sm font-bold text-white">Instalación limpia</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Dos nodos por equipo en carril DIN, con protecciones frente a picos del compresor. No se interviene el circuito frigorífico ni se taladra la cámara.</p>
+        </div>
+        <div class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-5 transition-colors hover:border-cyan-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold tracking-[0.2em] text-slate-600">02</span>
+          </div>
+          <h3 class="mt-4 text-sm font-bold text-white">Lectura redundante</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Cada nodo mide de forma independiente y se sincroniza por bus RS485 Modbus RTU. Si uno cae o hay microcortes, el respaldo mantiene la traza.</p>
+        </div>
+        <div class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-5 transition-colors hover:border-cyan-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold tracking-[0.2em] text-slate-600">03</span>
+          </div>
+          <h3 class="mt-4 text-sm font-bold text-white">Nube y alertas</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">La pasarela publica por MQTT cifrado. FríoPulse evalúa umbrales y avisa por WhatsApp, correo y panel web en menos de 60 segundos.</p>
+        </div>
+        <div class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-5 transition-colors hover:border-cyan-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-file-shield" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold tracking-[0.2em] text-slate-600">04</span>
+          </div>
+          <h3 class="mt-4 text-sm font-bold text-white">Trazabilidad APPCC</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Histórico continuo y reportes exportables para inspecciones y auditorías. Sin libretas, sin firmas perdidas, sin papeleo.</p>
+        </div>
+      </div>
+
+      <!-- Diagrama de arquitectura -->
+      <div class="mt-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/60 p-6 sm:p-8" data-reveal>
+        <div class="grid items-center gap-4 md:grid-cols-[1fr_auto_1.1fr_auto_1fr]">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-center">
+            <span class="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-slate-800 text-slate-300"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>
+            <p class="mt-3 text-sm font-bold text-white">Equipo de frío</p>
+            <p class="mt-1 text-[11px] text-slate-500">Cámara o congelador</p>
+          </div>
+
+          <i class="fa-solid fa-arrow-right hidden text-slate-700 md:block" aria-hidden="true"></i>
+          <i class="fa-solid fa-arrow-down text-center text-slate-700 md:hidden" aria-hidden="true"></i>
+
+          <div class="relative rounded-xl border border-cyan-400/30 bg-cyan-400/[0.06] p-4 text-center">
+            <span class="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-cyan-400 text-slate-950"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+            <p class="mt-3 text-sm font-bold text-white">Nodo A + Nodo B</p>
+            <p class="mt-1 text-[11px] text-cyan-300/80">Doble lectura · RS485 Modbus RTU</p>
+            <span class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300"><span class="h-1 w-1 rounded-full bg-emerald-400"></span> Redundante</span>
+          </div>
+
+          <i class="fa-solid fa-arrow-right hidden text-slate-700 md:block" aria-hidden="true"></i>
+          <i class="fa-solid fa-arrow-down text-center text-slate-700 md:hidden" aria-hidden="true"></i>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-center">
+            <span class="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-slate-800 text-cyan-400"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+            <p class="mt-3 text-sm font-bold text-white">Nube FríoPulse</p>
+            <p class="mt-1 text-[11px] text-slate-500">MQTT cifrado · WhatsApp</p>
+          </div>
+        </div>
+
+        <p class="mt-6 flex items-start gap-2.5 border-t border-slate-800/80 pt-4 text-xs leading-relaxed text-slate-500">
+          <i class="fa-solid fa-circle-info mt-0.5 text-cyan-400/70" aria-hidden="true"></i>
+          <span>Arquitectura abierta: si tu operación exige hardware certificado, ofrecemos controladores y micro-PLC industriales con marcado CE, además de protecciones eléctricas dedicadas.</span>
         </p>
       </div>
-    </section>
 
-    <!-- ============ CONTACTO ============ -->
-    <section id="contacto" class="relative border-t border-white/5 py-20 sm:py-28 bg-grid">
-      <div class="pointer-events-none absolute -bottom-32 left-1/4 h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-[130px]"></div>
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <!-- Fiabilidad del hardware -->
+      <div class="mt-5 grid gap-4 md:grid-cols-3" data-reveal>
+        <div class="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900/30 p-5">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-800 text-cyan-400"><i class="fa-solid fa-server text-sm" aria-hidden="true"></i></span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Diseño en carril DIN</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Instalación ordenada y profesional dentro del cuadro eléctrico, sin cajas improvisadas ni cables a la vista.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900/30 p-5">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-800 text-cyan-400"><i class="fa-solid fa-bolt text-sm" aria-hidden="true"></i></span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Protección eléctrica</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Protecciones frente a picos de compresores y variaciones de red para que la electrónica no sea el eslabón débil.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900/30 p-5">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-800 text-cyan-400"><i class="fa-solid fa-certificate text-sm" aria-hidden="true"></i></span>
+          <div>
+            <h3 class="text-sm font-bold text-white">Electrónica certificada</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Controladores con marcado CE y micro-PLC industriales para clientes que exigen estándares de planta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Texto -->
-          <div class="reveal">
-            <span class="text-sm font-semibold uppercase tracking-widest text-emerald-400">Solicita tu demo</span>
-            <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Descubre cuánto puedes ahorrar
-            </h2>
-            <p class="mt-4 text-lg text-slate-400">
-              Cuéntanos tu caso y te preparamos una demo personalizada sin compromiso. Normalmente respondemos en menos de 24 h.
+  <!-- ============================================================
+       05B. INSTALACIÓN — "¿CÓMO SE INSTALA?"
+       ============================================================ -->
+  <section id="instalacion" class="relative overflow-hidden border-t border-slate-800/60 py-20 sm:py-24">
+    <div class="pointer-events-none absolute -left-32 top-24 h-96 w-96 glow-emerald blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 glow-cyan blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">Instalación sin obra</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">¿Cómo se instala FríoPulse?</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">Sin desmontar cámaras, sin obras y sin parar tu cocina. Una visita ordenada deja tu local monitorizado 24/7 y la garantía de tus equipos intacta.</p>
+      </div>
+
+      <!-- Respuesta a la objeción principal -->
+      <div class="mt-10 overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-400/[0.07] via-slate-900/40 to-slate-950/70 shadow-xl shadow-emerald-950/20" data-reveal>
+        <div class="grid lg:grid-cols-[1.35fr_1fr]">
+          <div class="p-6 sm:p-8">
+            <p class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300">
+              <i class="fa-regular fa-comment-dots" aria-hidden="true"></i> La duda que todos nos hacen
             </p>
-
-            <ul class="mt-8 space-y-5">
-              <li class="flex items-start gap-4">
-                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/5 text-cyan-400">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
-                </span>
+            <h3 class="mt-3 text-lg font-bold leading-snug text-white sm:text-xl">“¿Me van a desmontar la cámara o parar el servicio?”</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300"><strong class="font-semibold text-white">No.</strong> FríoPulse se instala sobre el controlador del equipo de frío (la placa que gobierna el frío) y el cuadro eléctrico, no dentro de la cámara. No perforamos el aislamiento, no abrimos el circuito de gas refrigerante y coordinamos el trabajo para que tu operación siga funcionando. Tú sigues vendiendo; nosotros añadimos la vigilancia.</p>
+          </div>
+          <div class="border-t border-emerald-400/10 p-6 sm:p-8 lg:border-l lg:border-t-0">
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-400/10 text-emerald-400"><i class="fa-solid fa-ban text-xs" aria-hidden="true"></i></span>
                 <div>
-                  <p class="font-semibold text-white">Teléfono</p>
-                  <p class="text-sm text-slate-400">+34 600 000 000</p>
+                  <p class="text-xs font-bold text-slate-200">Cero perforaciones</p>
+                  <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Ni paredes de cámara ni juntas de puerta.</p>
                 </div>
               </li>
-              <li class="flex items-start gap-4">
-                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/5 text-cyan-400">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-                </span>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-400/10 text-emerald-400"><i class="fa-solid fa-clock text-xs" aria-hidden="true"></i></span>
                 <div>
-                  <p class="font-semibold text-white">Email</p>
-                  <p class="text-sm text-slate-400">hola@friopulse.com</p>
+                  <p class="text-xs font-bold text-slate-200">Cero parones</p>
+                  <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Coordinamos el horario contigo.</p>
                 </div>
               </li>
-              <li class="flex items-start gap-4">
-                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/5 text-cyan-400">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </span>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-400/10 text-emerald-400"><i class="fa-solid fa-server text-xs" aria-hidden="true"></i></span>
                 <div>
-                  <p class="font-semibold text-white">Cobertura</p>
-                  <p class="text-sm text-slate-400">España · Portugal · Unión Europea</p>
+                  <p class="text-xs font-bold text-slate-200">Cero infraestructura</p>
+                  <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Nada de PC ni servidores en el local.</p>
                 </div>
               </li>
             </ul>
           </div>
-
-          <!-- Formulario -->
-          <div class="reveal">
-            <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-black/40 backdrop-blur sm:p-8">
-              <form id="lead-form" class="space-y-5" novalidate>
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label for="nombre" class="mb-1.5 block text-sm font-medium text-slate-300">Nombre completo <span class="text-cyan-400">*</span></label>
-                    <input type="text" id="nombre" name="nombre" required autocomplete="name"
-                      class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
-                      placeholder="Tu nombre" />
-                  </div>
-                  <div>
-                    <label for="empresa" class="mb-1.5 block text-sm font-medium text-slate-300">Empresa</label>
-                    <input type="text" id="empresa" name="empresa" autocomplete="organization"
-                      class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
-                      placeholder="Restaurante, hotel, clínica..." />
-                  </div>
-                </div>
-
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label for="email" class="mb-1.5 block text-sm font-medium text-slate-300">Email <span class="text-cyan-400">*</span></label>
-                    <input type="email" id="email" name="email" required autocomplete="email"
-                      class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
-                      placeholder="tu@email.com" />
-                  </div>
-                  <div>
-                    <label for="telefono" class="mb-1.5 block text-sm font-medium text-slate-300">Teléfono</label>
-                    <input type="tel" id="telefono" name="telefono" autocomplete="tel"
-                      class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
-                      placeholder="+34 600 000 000" />
-                  </div>
-                </div>
-
-                <div>
-                  <label for="neveras" class="mb-1.5 block text-sm font-medium text-slate-300">¿Cuántas neveras/congeladores quieres monitorizar?</label>
-                  <select id="neveras" name="neveras"
-                    class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30">
-                    <option value="1">1 unidad</option>
-                    <option value="2-3">2 – 3 unidades</option>
-                    <option value="4-9">4 – 9 unidades</option>
-                    <option value="10+">10 o más</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="mensaje" class="mb-1.5 block text-sm font-medium text-slate-300">Mensaje</label>
-                  <textarea id="mensaje" name="mensaje" rows="4"
-                    class="w-full resize-none rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
-                    placeholder="Cuéntanos brevemente qué necesitas..."></textarea>
-                </div>
-
-                <label class="flex items-start gap-3 text-xs text-slate-400">
-                  <input type="checkbox" id="privacidad" name="privacidad" required
-                    class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/20 bg-slate-950 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-900" />
-                  <span>Acepto la <a href="#" class="font-medium text-cyan-400 hover:underline">política de privacidad</a> y el tratamiento de mis datos para recibir información comercial.</span>
-                </label>
-
-                <button type="submit" id="submit-btn"
-                  class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-70">
-                  <span id="submit-text">Solicitar Demo</span>
-                  <svg id="submit-spinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
-                </button>
-
-                <!-- Mensaje de estado -->
-                <div id="form-status" class="hidden items-start gap-3 rounded-xl border px-4 py-3 text-sm" role="status" aria-live="polite"></div>
-              </form>
-            </div>
-          </div>
-
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="border-t border-white/10 bg-slate-950">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Paso a paso -->
+      <div class="mt-12 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">Paso a paso</p>
+          <h3 class="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">Cuatro pasos. Una visita. Cero obras.</h3>
+        </div>
+        <p class="max-w-xs text-[11px] leading-relaxed text-slate-500">La intervención exacta se confirma tras revisar tu cuadro eléctrico y el controlador de cada equipo.</p>
+      </div>
 
-        <!-- Marca -->
-        <div class="lg:col-span-2">
-          <a href="#inicio" class="flex items-center gap-2.5">
-            <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 L7 8 L11 14 L15 5 L21 15"/></svg>
-            </span>
-            <span class="text-xl font-extrabold tracking-tight text-white">Frío<span class="text-cyan-400">Pulse</span></span>
-          </a>
-          <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
-            Monitorización IoT de cámaras frigoríficas y congeladores para hostelería y sanidad.
-            Protegemos tu género con alertas en tiempo real.
+      <div class="relative mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <div class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[42px] hidden h-px border-t border-dashed border-slate-700/70 lg:block" aria-hidden="true"></div>
+
+        <article class="relative z-10 rounded-2xl border border-slate-800 bg-slate-950/85 p-5 transition-colors hover:border-cyan-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-plug-circle-bolt" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">Paso 01</span>
+          </div>
+          <h4 class="mt-4 text-sm font-bold text-white">Conexión limpia al controlador</h4>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Nos conectamos al bus <strong class="font-semibold text-slate-300">RS485 Modbus RTU</strong> —el canal de datos que ya usa el controlador— solo para leer la temperatura. No tocamos el circuito de frío ni hacemos agujeros en la cámara.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan-400/[0.08] px-2.5 py-1 text-[10px] font-semibold text-cyan-300"><i class="fa-solid fa-eye text-[9px]" aria-hidden="true"></i> Solo lectura</span>
+        </article>
+
+        <article class="relative z-10 rounded-2xl border border-slate-800 bg-slate-950/85 p-5 transition-colors hover:border-cyan-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">Paso 02</span>
+          </div>
+          <h4 class="mt-4 text-sm font-bold text-white">Sistema dual en carril DIN</h4>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Montamos los dos nodos y sus protecciones en el <strong class="font-semibold text-slate-300">carril DIN</strong> del cuadro: la regleta estándar donde van los breakers. Todo queda ordenado, etiquetado y protegido frente a picos.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan-400/[0.08] px-2.5 py-1 text-[10px] font-semibold text-cyan-300"><i class="fa-solid fa-shield-halved text-[9px]" aria-hidden="true"></i> Redundante</span>
+        </article>
+
+        <article class="relative z-10 rounded-2xl border border-slate-800 bg-slate-950/85 p-5 transition-colors hover:border-cyan-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">Paso 03</span>
+          </div>
+          <h4 class="mt-4 text-sm font-bold text-white">Enlace a la nube, sin PC local</h4>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Conectamos la pasarela (el equipo que recoge las lecturas) a tu red —o a un router 4G si lo prefieres— y activamos la cuenta. Las lecturas viajan cifradas por <strong class="font-semibold text-slate-300">MQTT</strong>, el canal seguro de la plataforma. No hay servidores ni computadoras que mantener.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan-400/[0.08] px-2.5 py-1 text-[10px] font-semibold text-cyan-300"><i class="fa-solid fa-wifi text-[9px]" aria-hidden="true"></i> Sin obras</span>
+        </article>
+
+        <article class="relative z-10 rounded-2xl border border-slate-800 bg-slate-950/85 p-5 transition-colors hover:border-emerald-400/30">
+          <div class="flex items-center justify-between">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-400"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">Paso 04</span>
+          </div>
+          <h4 class="mt-4 text-sm font-bold text-white">Prueba real y entrega</h4>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Provocamos una alerta de prueba y confirmamos que llega a tu WhatsApp. Te mostramos el panel, los reportes y el equipo operando. No cerramos la instalación hasta que la notificación funcione.</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/[0.08] px-2.5 py-1 text-[10px] font-semibold text-emerald-300"><i class="fa-solid fa-circle-check text-[9px]" aria-hidden="true"></i> Alerta probada</span>
+        </article>
+      </div>
+
+      <!-- Garantías + CTA -->
+      <div class="mt-6 grid gap-5 lg:grid-cols-[1.15fr_1fr]" data-reveal>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 sm:p-7">
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-rose-400/10 text-rose-300"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Tranquilidad desde el primer minuto</p>
+              <h3 class="mt-0.5 text-base font-bold text-white">Lo que NO ocurre durante la instalación</h3>
+            </div>
+          </div>
+          <ul class="mt-5 space-y-3.5 text-sm text-slate-400">
+            <li class="flex gap-3"><i class="fa-solid fa-ban mt-0.5 text-rose-400/80" aria-hidden="true"></i><span><strong class="font-semibold text-slate-200">No se perfora el aislamiento térmico:</strong> ni paredes de la cámara ni juntas de puerta que rompan el frío.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-ban mt-0.5 text-rose-400/80" aria-hidden="true"></i><span><strong class="font-semibold text-slate-200">No se altera la garantía del equipo:</strong> no intervenimos el circuito frigorífico ni modificamos el funcionamiento del fabricante; la garantía original no se ve comprometida por nuestra instalación.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-ban mt-0.5 text-rose-400/80" aria-hidden="true"></i><span><strong class="font-semibold text-slate-200">No se detiene la cocina:</strong> coordinamos la visita y el montaje para no interrumpir tu servicio.</span></li>
+            <li class="flex gap-3"><i class="fa-solid fa-ban mt-0.5 text-rose-400/80" aria-hidden="true"></i><span><strong class="font-semibold text-slate-200">No se montan servidores locales:</strong> nada de PC encendidos, licencias ni cuartos técnicos complicados.</span></li>
+          </ul>
+          <p class="mt-5 flex items-start gap-2 rounded-xl border border-slate-800/80 bg-slate-950/50 px-3.5 py-3 text-[11px] leading-relaxed text-slate-500">
+            <i class="fa-solid fa-shield-halved mt-0.5 text-cyan-400/70" aria-hidden="true"></i>
+            <span>Si tu equipo está en garantía o es un modelo especial, revisamos el controlador antes de tocar nada.</span>
           </p>
         </div>
 
-        <!-- Producto -->
-        <div>
-          <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Producto</h4>
-          <ul class="mt-4 space-y-3 text-sm">
-            <li><a href="#como-funciona" class="text-slate-400 transition hover:text-cyan-400">Cómo funciona</a></li>
-            <li><a href="#beneficios" class="text-slate-400 transition hover:text-cyan-400">Beneficios</a></li>
-            <li><a href="#precios" class="text-slate-400 transition hover:text-cyan-400">Precios</a></li>
-            <li><a href="#contacto" class="text-slate-400 transition hover:text-cyan-400">Solicitar demo</a></li>
-          </ul>
+        <div class="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/[0.09] via-slate-900/60 to-emerald-400/[0.05] p-6 shadow-xl shadow-cyan-950/30 sm:p-7">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true"></div>
+          <div class="relative">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400 text-slate-950"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span>
+            <h3 class="mt-4 text-lg font-bold text-white">Agenda una revisión sin compromiso</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Vemos tus equipos, tu cuadro y tu red. Te decimos exactamente cómo quedaría la instalación y cuánto costaría, sin sorpresas ni letra pequeña.</p>
+            <div class="mt-5 flex flex-col gap-2 sm:flex-row">
+              <a href="#contacto" class="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300">
+                Agendar revisión <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+              </a>
+              <a href="https://wa.me/50760000000?text=Hola%2C%20quiero%20agendar%20una%20revisi%C3%B3n%20de%20instalaci%C3%B3n%20de%20Fr%C3%ADoPulse" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-emerald-400/40 hover:text-emerald-300">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hablar por WhatsApp
+              </a>
+            </div>
+            <ul class="mt-5 space-y-2 border-t border-cyan-400/10 pt-4 text-[11px] text-slate-400">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Revisión de cuadro, controladores y red.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Propuesta cerrada en USD, sin sorpresas.</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Visita coordinada a tu horario de menor carga.</li>
+            </ul>
+            <p class="mt-4 text-[11px] text-slate-500">¿Prefieres verlo primero en acción? <a href="#demo" class="font-semibold text-cyan-400 transition-colors hover:text-cyan-300">Prueba la demo interactiva</a>.</p>
+          </div>
         </div>
-
-        <!-- Legal -->
-        <div>
-          <h4 class="text-sm font-semibold uppercase tracking-wider text-white">Empresa</h4>
-          <ul class="mt-4 space-y-3 text-sm">
-            <li><a href="#" class="text-slate-400 transition hover:text-cyan-400">Aviso legal</a></li>
-            <li><a href="#" class="text-slate-400 transition hover:text-cyan-400">Política de privacidad</a></li>
-            <li><a href="#" class="text-slate-400 transition hover:text-cyan-400">Cookies</a></li>
-            <li><a href="mailto:hola@friopulse.com" class="text-slate-400 transition hover:text-cyan-400">hola@friopulse.com</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-        <p class="text-sm text-slate-500">© <span id="year">2026</span> FríoPulse. Todos los derechos reservados.</p>
-        <p class="text-sm text-slate-500">Hecho con ❄️ para hostelería y sanidad.</p>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- ============ SCRIPTS ============ -->
-  <script>
-    (function () {
-      'use strict';
+  <!-- ============================================================
+       06. DEMO INTERACTIVA — SIMULADOR DE INCIDENCIAS
+       ============================================================ -->
+  <section id="demo" class="relative overflow-hidden border-t border-slate-800/60 py-20 sm:py-24">
+    <div class="pointer-events-none absolute right-0 top-24 h-96 w-96 glow-emerald blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 glow-cyan blur-3xl" aria-hidden="true"></div>
 
-      /* Año dinámico */
-      document.getElementById('year').textContent = new Date().getFullYear();
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">Demo en vivo</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Siente cómo trabaja FríoPulse en tu negocio.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">Elige un equipo, provoca una incidencia y observa la reacción: temperatura, estado, alerta al móvil y redundancia. Igual que en tu restaurante, pero sin arriesgar la mercancía.</p>
+      </div>
 
-      /* ----- Navbar: fondo al hacer scroll ----- */
-      const navbar = document.getElementById('navbar');
-      const onScroll = () => {
-        if (window.scrollY > 16) {
-          navbar.classList.add('bg-slate-950/80', 'backdrop-blur', 'border-white/10', 'shadow-lg', 'shadow-black/20');
-        } else {
-          navbar.classList.remove('bg-slate-950/80', 'backdrop-blur', 'border-white/10', 'shadow-lg', 'shadow-black/20');
-        }
-      };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
+      <div class="mt-12 grid gap-5 lg:grid-cols-[1.6fr_1fr]" data-reveal>
 
-      /* ----- Menú móvil ----- */
-      const menuBtn = document.getElementById('menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('icon-open');
-      const iconClose = document.getElementById('icon-close');
-      const toggleMenu = (open) => {
-        const isOpen = open ?? mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden', !isOpen);
-        iconOpen.classList.toggle('hidden', isOpen);
-        iconClose.classList.toggle('hidden', !isOpen);
-        menuBtn.setAttribute('aria-expanded', String(isOpen));
-      };
-      menuBtn.addEventListener('click', () => toggleMenu());
-      mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+        <!-- Panel de simulación -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 shadow-2xl shadow-slate-950/40 sm:p-6">
 
-      /* ----- Reveal on scroll ----- */
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach((el) => io.observe(el));
+          <!-- Selector de escenario -->
+          <div class="grid gap-1.5 rounded-xl border border-slate-800 bg-slate-950/70 p-1.5 sm:grid-cols-3" role="group" aria-label="Elige un equipo para simular">
+            <button type="button" class="scenario-tab is-active flex items-center gap-2" data-scenario="carnes" aria-pressed="true">
+              <i class="fa-solid fa-drumstick-bite text-cyan-400" aria-hidden="true"></i>
+              <span>Carnes<br /><span class="text-[10px] font-normal text-slate-500">-18 °C</span></span>
+            </button>
+            <button type="button" class="scenario-tab flex items-center gap-2" data-scenario="lacteos" aria-pressed="false">
+              <i class="fa-solid fa-bottle-water text-cyan-400" aria-hidden="true"></i>
+              <span>Lácteos/Bebidas<br /><span class="text-[10px] font-normal text-slate-500">+3 °C</span></span>
+            </button>
+            <button type="button" class="scenario-tab flex items-center gap-2" data-scenario="mariscos" aria-pressed="false">
+              <i class="fa-solid fa-fish text-cyan-400" aria-hidden="true"></i>
+              <span>Mariscos<br /><span class="text-[10px] font-normal text-slate-500">-20 °C</span></span>
+            </button>
+          </div>
+
+          <!-- Estado actual -->
+          <div class="mt-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p id="demo-name" class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Cámara de Carnes</p>
+              <div class="mt-1 flex items-end gap-2.5">
+                <span id="demo-temp" class="text-5xl font-extrabold tracking-tight text-white tabular-nums">-18.0</span>
+                <span class="mb-2 text-sm text-slate-500">°C <span class="text-slate-600">·</span> objetivo <span id="demo-target" class="font-semibold text-slate-300">-18 °C</span></span>
+              </div>
+              <p id="demo-status-note" class="mt-1 text-xs text-slate-500">Lectura estable dentro del rango objetivo.</p>
+            </div>
+            <span id="demo-status" class="status-pill status-normal"><span class="status-dot"></span><span>Estable</span></span>
+          </div>
+
+          <!-- Aviso de redundancia -->
+          <div id="redundancy-banner" class="mt-4 hidden rounded-xl border border-cyan-400/25 bg-cyan-400/[0.07] px-3.5 py-2.5">
+            <div class="flex items-center gap-2.5 text-xs text-cyan-200">
+              <i class="fa-solid fa-shield-halved text-cyan-400" aria-hidden="true"></i>
+              <span><strong class="font-semibold">Nodo A sin conexión.</strong> Nodo B mantiene el control y la trazabilidad.</span>
+            </div>
+          </div>
+
+          <!-- Gráfica -->
+          <div class="mt-5 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"></span> Histórico en vivo
+              </div>
+              <div class="flex items-center gap-4 text-[10px] text-slate-500">
+                <span class="flex items-center gap-1.5"><span class="h-0.5 w-3 rounded bg-cyan-400"></span> Temperatura</span>
+                <span class="flex items-center gap-1.5"><span class="h-0 w-3 border-t border-dashed border-slate-500"></span> Objetivo</span>
+                <span id="demo-clock" class="font-medium tabular-nums text-slate-400">--:--:--</span>
+              </div>
+            </div>
+            <div class="relative mt-3 h-[250px] sm:h-[280px]">
+              <canvas id="demoChart" role="img" aria-label="Gráfica dinámica de temperatura simulada de la cámara seleccionada"></canvas>
+            </div>
+          </div>
+
+          <!-- Controles de simulación -->
+          <div class="mt-5">
+            <p class="mb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Provoca una incidencia</p>
+            <div class="grid gap-2 sm:grid-cols-2">
+              <button type="button" data-mode="compressor" class="group flex items-center gap-3 rounded-xl border border-rose-400/25 bg-rose-400/[0.06] px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-rose-400/50 hover:bg-rose-400/10">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-rose-400/10 text-rose-300"><i class="fa-solid fa-triangle-exclamation text-xs" aria-hidden="true"></i></span>
+                <span>
+                  <span class="block text-xs font-bold text-rose-200">Fallo de compresor</span>
+                  <span class="block text-[10px] text-slate-500">Subida de temperatura crítica</span>
+                </span>
+              </button>
+              <button type="button" data-mode="door" class="group flex items-center gap-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-amber-400/50 hover:bg-amber-400/10">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-400/10 text-amber-300"><i class="fa-solid fa-door-open text-xs" aria-hidden="true"></i></span>
+                <span>
+                  <span class="block text-xs font-bold text-amber-200">Puerta abierta</span>
+                  <span class="block text-[10px] text-slate-500">Aviso preventivo temprano</span>
+                </span>
+              </button>
+              <button type="button" data-mode="redundancy" class="group flex items-center gap-3 rounded-xl border border-cyan-400/25 bg-cyan-400/[0.06] px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-cyan-400/50 hover:bg-cyan-400/10">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-cyan-300"><i class="fa-solid fa-tower-broadcast text-xs" aria-hidden="true"></i></span>
+                <span>
+                  <span class="block text-xs font-bold text-cyan-200">Caída de nodo / red</span>
+                  <span class="block text-[10px] text-slate-500">El respaldo mantiene el control</span>
+                </span>
+              </button>
+              <button type="button" data-mode="normal" class="group flex items-center gap-3 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.08] px-3.5 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-400/[0.14]">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-400/10 text-emerald-300"><i class="fa-solid fa-rotate-left text-xs" aria-hidden="true"></i></span>
+                <span>
+                  <span class="block text-xs font-bold text-emerald-200">Restablecer estado</span>
+                  <span class="block text-[10px] text-slate-500">Volver a la estabilidad térmica</span>
+                </span>
+              </button>
+            </div>
+            <p class="mt-3 flex items-center gap-2 text-[10px] text-slate-600">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              Simulación local con fines demostrativos. No se envía ningún dato real.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel lateral: alertas y dispositivos -->
+        <div class="space-y-4">
+
+          <!-- Notificación móvil -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-emerald-500 text-white"><i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i></span>
+                <div>
+                  <p class="text-xs font-bold text-white">FríoPulse Alertas</p>
+                  <p class="text-[10px] text-slate-500">Notificación simulada al móvil</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-slate-800 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-400">24/7</span>
+            </div>
+
+            <div id="alert-bubble" class="alert-bubble alert-normal mt-4" aria-live="polite">
+              <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> FríoPulse · ahora
+              </div>
+              <p class="mt-2 text-sm font-semibold text-slate-100">Todo bajo control</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-400">Vigilancia activa 24/7 con doble nodo redundante en cada equipo.</p>
+            </div>
+          </div>
+
+          <!-- Estado de dispositivos -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
+            <div class="flex items-center justify-between">
+              <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Dispositivos del equipo</p>
+              <span class="flex items-center gap-1 text-[10px] text-slate-600"><i class="fa-solid fa-link text-cyan-400/70" aria-hidden="true"></i> RS485</span>
+            </div>
+
+            <div class="mt-3 space-y-2">
+              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span id="node-a-dot" class="node-dot node-online"></span>
+                  <div>
+                    <p class="text-xs font-semibold text-slate-200">Nodo A</p>
+                    <p id="node-a-label" class="text-[10px] text-slate-500">Lectura directa</p>
+                  </div>
+                </div>
+                <span id="node-a-status" class="text-[10px] font-bold uppercase tracking-wider node-online">Activo</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span id="node-b-dot" class="node-dot node-online"></span>
+                  <div>
+                    <p class="text-xs font-semibold text-slate-200">Nodo B</p>
+                    <p id="node-b-label" class="text-[10px] text-slate-500">Lectura directa</p>
+                  </div>
+                </div>
+                <span id="node-b-status" class="text-[10px] font-bold uppercase tracking-wider node-online">Activo</span>
+              </div>
+            </div>
+
+            <p class="mt-3 flex items-start gap-2 text-[10px] leading-relaxed text-slate-600">
+              <i class="fa-solid fa-shield-halved mt-0.5 text-cyan-400/60" aria-hidden="true"></i>
+              Los dos nodos trabajan en paralelo: si uno falla, el otro sigue registrando sin interrupciones.
+            </p>
+          </div>
+
+          <!-- Reporte APPCC -->
+          <button id="report-open" type="button" class="group w-full rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 p-4 text-left transition-all hover:border-cyan-400/50 hover:bg-slate-900/60 sm:p-5">
+            <div class="flex items-center gap-3">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-file-shield" aria-hidden="true"></i></span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white">Ejemplo de reporte APPCC</p>
+                <p class="mt-0.5 text-[10px] text-slate-500">Vista previa del informe sanitario que descargas cada semana.</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ml-auto shrink-0 text-[10px] text-slate-600 transition-colors group-hover:text-cyan-400" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <p class="text-center text-[10px] text-slate-600">¿Quieres verlo con tus propios equipos? <a href="#contacto" class="font-semibold text-cyan-400 hover:text-cyan-300">Solicita una demo guiada</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       07. PRECIOS — SUSCRIPCIÓN ÚNICA EN USD
+       ============================================================ -->
+  <section id="precios" class="relative border-t border-slate-800/60 bg-slate-900/20 py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">Precios claros</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Una suscripción. Todo incluido. Sin sorpresas.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">Hardware, plataforma, alertas y reportes en una sola cuota mensual en USD. Sin servidores locales ni inversiones iniciales de cientos de dólares.</p>
+      </div>
+
+      <!-- Tarjetas de planes -->
+      <div class="mt-12 grid gap-5 lg:grid-cols-3" data-reveal>
+
+        <!-- Plan principal -->
+        <div class="relative rounded-2xl border border-cyan-400/40 bg-gradient-to-b from-cyan-400/[0.08] via-slate-900/60 to-slate-950 p-6 shadow-2xl shadow-cyan-950/30 sm:p-7">
+          <span class="absolute -top-3 left-6 rounded-full bg-cyan-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-950">Más elegido</span>
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-white">Sistema Dual</h3>
+              <p class="mt-1 text-xs text-slate-400">Primera nevera o cámara</p>
+            </div>
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-temperature-low text-sm" aria-hidden="true"></i></span>
+          </div>
+          <div class="mt-5 flex items-baseline gap-1.5">
+            <span class="text-4xl font-extrabold tracking-tight text-white">$29.90</span>
+            <span class="text-sm font-medium text-slate-500">USD / mes</span>
+          </div>
+          <p class="mt-1 text-[11px] text-slate-500">Permanencia mínima 12 meses</p>
+
+          <ul class="mt-6 space-y-2.5 text-xs text-slate-300">
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> 2 dispositivos redundantes por nevera</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Alta en plataforma y configuración</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Alertas 24/7 por WhatsApp y correo</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Panel web, histórico y multi-sede</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Reportes sanitarios / APPCC</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Soporte técnico y mantenimiento</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Instalación estándar incluida*</li>
+          </ul>
+
+          <a href="#contacto" class="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950 transition-all hover:bg-cyan-300">
+            Solicitar instalación <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Nevera adicional -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/50 p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-white">Nevera adicional</h3>
+              <p class="mt-1 text-xs text-slate-400">A partir de la 2ª unidad</p>
+            </div>
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-slate-800 text-cyan-400"><i class="fa-solid fa-plus text-sm" aria-hidden="true"></i></span>
+          </div>
+          <div class="mt-5 flex items-baseline gap-1.5">
+            <span class="text-4xl font-extrabold tracking-tight text-white">$19.90</span>
+            <span class="text-sm font-medium text-slate-500">USD / mes</span>
+          </div>
+          <p class="mt-1 text-[11px] text-slate-500">Por cada equipo adicional</p>
+
+          <ul class="mt-6 space-y-2.5 text-xs text-slate-300">
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Sistema dual completo</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Misma plataforma y alertas</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Gestión centralizada de sedes</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Sin coste de alta adicional</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Reportes APPCC consolidados</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Misma permanencia de 12 meses</li>
+          </ul>
+
+          <a href="#calculadora" class="mt-7 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 py-3 text-sm font-semibold text-slate-200 transition-all hover:border-cyan-400/50 hover:text-cyan-300">
+            Calcular mi cuota <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Flexible -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/50 p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-white">Flexible</h3>
+              <p class="mt-1 text-xs text-slate-400">Sin permanencia</p>
+            </div>
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-slate-800 text-emerald-400"><i class="fa-solid fa-feather text-sm" aria-hidden="true"></i></span>
+          </div>
+          <div class="mt-5 flex items-baseline gap-1.5">
+            <span class="text-4xl font-extrabold tracking-tight text-white">$39.90</span>
+            <span class="text-sm font-medium text-slate-500">USD / mes</span>
+          </div>
+          <p class="mt-1 text-[11px] text-slate-500">1ª nevera · adicionales $29.90 c/u</p>
+
+          <ul class="mt-6 space-y-2.5 text-xs text-slate-300">
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Todos los beneficios del Sistema Dual</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Sin compromiso anual</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Cancela cuando quieras</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Ideal para temporadas o pruebas</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Misma instalación no invasiva</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Soporte y mantenimiento incluidos</li>
+          </ul>
+
+          <a href="#contacto" class="mt-7 flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.06] px-4 py-3 text-sm font-semibold text-emerald-300 transition-all hover:border-emerald-400/60 hover:bg-emerald-400/10">
+            Elegir plan flexible <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-5 text-center text-[11px] leading-relaxed text-slate-600">
+        *Instalación estándar incluida en el área metropolitana de Ciudad de Panamá. Precios en USD, impuestos aplicables no incluidos. El hardware se entrega en comodato durante la suscripción.
+      </p>
+
+      <!-- Calculadora de cuota -->
+      <div id="calculadora" class="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/60 shadow-xl shadow-slate-950/40" data-reveal>
+        <div class="grid lg:grid-cols-[1.15fr_1fr]">
+          <!-- Controles -->
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400/10 text-cyan-400"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+              <div>
+                <h3 class="text-base font-bold text-white">Calcula tu cuota en 5 segundos</h3>
+                <p class="text-xs text-slate-500">Sin compromiso. Sin letra pequeña.</p>
+              </div>
+            </div>
+
+            <!-- Tipo de plan -->
+            <div class="mt-6">
+              <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Tipo de suscripción</p>
+              <div class="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 p-1.5">
+                <button type="button" data-plan="committed" aria-pressed="true" class="plan-toggle rounded-lg bg-cyan-400 px-3 py-2 text-xs font-bold text-slate-950 transition-colors">12 meses</button>
+                <button type="button" data-plan="flex" aria-pressed="false" class="plan-toggle rounded-lg px-3 py-2 text-xs font-bold text-slate-400 transition-colors hover:text-white">Sin permanencia</button>
+              </div>
+            </div>
+
+            <!-- Número de neveras -->
+            <div class="mt-6">
+              <div class="flex items-end justify-between gap-4">
+                <label for="calc-slider" class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">¿Cuántas neveras o cámaras tienes?</label>
+                <span id="calc-count" class="text-sm font-bold text-cyan-300">2 neveras</span>
+              </div>
+              <input id="calc-slider" type="range" min="1" max="15" step="1" value="2" class="calc-range mt-4" aria-describedby="calc-hint" />
+              <div class="mt-2 flex justify-between text-[10px] text-slate-600">
+                <span>1</span><span>5</span><span>10+</span><span>15</span>
+              </div>
+              <p id="calc-hint" class="mt-1 text-[10px] text-slate-600">Arrastra el control o usa las flechas del teclado para ajustar la cantidad.</p>
+            </div>
+
+            <div class="mt-6 rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
+              <p class="flex items-start gap-2.5 text-[11px] leading-relaxed text-slate-400">
+                <i class="fa-solid fa-circle-info mt-0.5 text-cyan-400/80" aria-hidden="true"></i>
+                <span>Cada equipo incluye dos nodos redundantes, alta en plataforma, alertas y reportes. El hardware no se compra: va incluido en la suscripción.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Resultado -->
+          <div class="border-t border-slate-800 bg-gradient-to-br from-slate-900/80 to-slate-950 p-6 sm:p-8 lg:border-l lg:border-t-0">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Tu cuota mensual estimada</p>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span id="calc-total" class="text-5xl font-extrabold tracking-tight text-white tabular-nums">$49.80</span>
+              <span class="text-sm font-medium text-slate-500">/ mes</span>
+            </div>
+            <p id="calc-per" class="mt-1 text-[11px] text-slate-500">≈ $24.90 por nevera al mes</p>
+
+            <div class="mt-5 space-y-2 border-t border-slate-800 pt-4 text-xs">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-500">Facturación anual estimada</span>
+                <span id="calc-annual" class="font-semibold text-slate-200 tabular-nums">$597.60</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-slate-500">Ahorro vs. plan flexible</span>
+                <span id="calc-savings" class="font-semibold text-emerald-400 tabular-nums">$20.00 / mes</span>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3.5">
+              <p id="calc-protection" class="flex items-start gap-2.5 text-[11px] leading-relaxed text-emerald-200/90">
+                <i class="fa-solid fa-shield-halved mt-0.5 text-emerald-400" aria-hidden="true"></i>
+                <span>Una sola avería evitada (~$1,500 en merma) equivale a 30 meses de tu cuota.</span>
+              </p>
+            </div>
+
+            <button id="calc-apply" type="button" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950 transition-all hover:bg-cyan-300">
+              Aplicar esta configuración <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </button>
+            <p class="mt-2 text-center text-[10px] text-slate-600">Te llevamos al formulario con la cantidad ya seleccionada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       08. FAQ — OBJECIONES FRECUENTES
+       ============================================================ -->
+  <section id="faq" class="relative border-t border-slate-800/60 py-20 sm:py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center" data-reveal>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">Preguntas frecuentes</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Lo que todo gerente pregunta antes de instalar.</h2>
+      </div>
+
+      <div class="mt-10 space-y-3" data-reveal>
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 open:border-cyan-400/25 open:bg-slate-900/60">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-100">
+            ¿Tengo que comprar el hardware o instalar un servidor?
+            <i class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">No. Los equipos van incluidos en comodato durante la suscripción, junto con el alta, las alertas y los reportes. No necesitas servidores locales ni licencias adicionales: todo corre en la nube de FríoPulse.</p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 open:border-cyan-400/25 open:bg-slate-900/60">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-100">
+            ¿Cómo funciona exactamente la redundancia de doble dispositivo?
+            <i class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">Cada equipo de frío lleva dos nodos independientes conectados por bus RS485 Modbus RTU. Ambos miden y registran; si uno se avería, sufre microcortes o pierde la red, el segundo mantiene la lectura y el envío MQTT. Nunca dependes de un único punto de fallo para saber qué pasa dentro de la cámara.</p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 open:border-cyan-400/25 open:bg-slate-900/60">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-100">
+            ¿Se taladra la cámara o se pierde la garantía del fabricante?
+            <i class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">No taladramos la cámara ni intervenimos el circuito frigorífico. La instalación se hace con sensores y electrónica en carril DIN, sin alterar el equipo ni su garantía. Es una de las razones por las que hoteles y cadenas nos eligen.</p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 open:border-cyan-400/25 open:bg-slate-900/60">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-100">
+            ¿Qué pasa si se cae internet o falla uno de los nodos?
+            <i class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">El sistema guarda las lecturas localmente y las retransmite al recuperar la conexión. Si el nodo A cae, el nodo B sigue operativo; si se cae la red, el histórico no se pierde y recibes el aviso al restablecerse. En ningún caso te quedas sin trazabilidad.</p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 open:border-cyan-400/25 open:bg-slate-900/60">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-100">
+            ¿Los reportes sirven para una inspección sanitaria?
+            <i class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">FríoPulse genera registros continuos de temperatura y excursiones, con fecha, hora y equipo, exportables para auditorías y controles APPCC. Facilitan enormemente la evidencia documental, aunque la responsabilidad del plan sanitario sigue siendo del establecimiento.</p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 open:border-cyan-400/25 open:bg-slate-900/60">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-100">
+            ¿Hay permanencia? ¿Puedo empezar con pocas neveras?
+            <i class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">Puedes empezar con una sola nevera. El plan de 12 meses cuesta $29.90/mes la primera y $19.90/mes cada adicional. Si prefieres no comprometerte, el plan flexible es $39.90/mes la primera sin permanencia (adicionales $29.90/mes).</p>
+        </details>
+
+        <details class="group rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 open:border-cyan-400/25 open:bg-slate-900/60">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-100">
+            ¿Dónde instalan y cuánto tarda?
+            <i class="fa-solid fa-chevron-down shrink-0 text-xs text-cyan-400 transition-transform duration-300 group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">Damos cobertura en Ciudad de Panamá y área metropolitana, con instalaciones en el resto del país coordinadas según ubicación. La agenda se adapta al horario del local para no interrumpir el servicio; normalmente se instala en una sola visita por equipo.</p>
+        </details>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/40 px-5 py-4 sm:flex-row" data-reveal>
+        <p class="text-sm text-slate-400">¿Te queda una duda concreta sobre tu operación?</p>
+        <a href="#contacto" class="inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300">Habla con nosotros <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       09. CAPTACIÓN DE LEADS — FORMULARIO
+       ============================================================ -->
+  <section id="contacto" class="relative overflow-hidden border-t border-slate-800/60 bg-slate-900/20 py-20 sm:py-24">
+    <div class="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] glow-cyan blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-start">
+
+        <!-- Copy de contacto -->
+        <div data-reveal>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">Solicita tu instalación</p>
+          <h2 class="mt-3 max-w-lg text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Protege tu mercancía antes del próximo fin de semana.</h2>
+          <p class="mt-4 max-w-lg text-sm leading-relaxed text-slate-400 sm:text-base">Cuéntanos cuántos equipos tienes y te preparamos una propuesta concreta. Sin compromiso, sin tecnicismos y con una demo adaptada a tu tipo de negocio.</p>
+
+          <ul class="mt-7 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Diagnóstico gratuito de tus puntos de riesgo.</li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Propuesta con cuota mensual cerrada en USD.</li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check mt-0.5 text-emerald-400" aria-hidden="true"></i> Instalación coordinada fuera del horario de servicio.</li>
+          </ul>
+
+          <div class="mt-9 grid gap-3 sm:grid-cols-2">
+            <a href="https://wa.me/50760000000?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Fr%C3%ADoPulse" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4 transition-colors hover:border-emerald-400/40">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-emerald-500 text-white"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider text-slate-500">WhatsApp</p>
+                <p class="truncate text-sm font-semibold text-slate-200">+507 6000-0000</p>
+              </div>
+            </a>
+            <a href="mailto:hola@friopulse.com" class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4 transition-colors hover:border-cyan-400/40">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-800 text-cyan-400"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider text-slate-500">Correo</p>
+                <p class="truncate text-sm font-semibold text-slate-200">hola@friopulse.com</p>
+              </div>
+            </a>
+          </div>
+
+          <p class="mt-5 flex items-center gap-2 text-xs text-slate-500">
+            <i class="fa-solid fa-location-dot text-cyan-400" aria-hidden="true"></i>
+            Ciudad de Panamá · Cobertura nacional
+          </p>
+        </div>
+
+        <!-- Formulario -->
+        <div id="lead-form-card" class="rounded-2xl border border-slate-800 bg-slate-950/70 p-6 shadow-2xl shadow-slate-950/50 sm:p-8" data-reveal>
+          <form id="lead-form" novalidate class="space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="lead-name" class="mb-1.5 block text-xs font-semibold text-slate-300">Nombre y apellido</label>
+                <input id="lead-name" name="name" type="text" autocomplete="name" placeholder="Ej. Ana Martínez" class="field" aria-describedby="error-name" />
+                <p id="error-name" class="mt-1.5 hidden text-[11px] font-medium text-rose-300"></p>
+              </div>
+              <div>
+                <label for="lead-business" class="mb-1.5 block text-xs font-semibold text-slate-300">Restaurante / negocio</label>
+                <input id="lead-business" name="business" type="text" autocomplete="organization" placeholder="Ej. Casa Panamá" class="field" aria-describedby="error-business" />
+                <p id="error-business" class="mt-1.5 hidden text-[11px] font-medium text-rose-300"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="lead-fridges" class="mb-1.5 block text-xs font-semibold text-slate-300">Número de neveras o cámaras</label>
+              <select id="lead-fridges" name="fridges" class="field" aria-describedby="error-fridges">
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9-12">9 a 12</option>
+                <option value="13+">13 o más</option>
+              </select>
+              <p id="error-fridges" class="mt-1.5 hidden text-[11px] font-medium text-rose-300"></p>
+            </div>
+
+            <div>
+              <label for="lead-contact" class="mb-1.5 block text-xs font-semibold text-slate-300">WhatsApp, teléfono o correo</label>
+              <input id="lead-contact" name="contact" type="text" autocomplete="email" placeholder="+507 6000-0000 o tu@restaurante.com" class="field" aria-describedby="error-contact" />
+              <p id="error-contact" class="mt-1.5 hidden text-[11px] font-medium text-rose-300"></p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3.5">
+              <p class="flex items-start gap-2 text-[10px] leading-relaxed text-slate-500">
+                <i class="fa-solid fa-lock mt-0.5 text-slate-600" aria-hidden="true"></i>
+                <span>Usaremos tus datos solo para contactarte sobre FríoPulse. Sin spam ni cesión a terceros.</span>
+              </p>
+            </div>
+
+            <button id="lead-submit" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 py-3.5 text-sm font-bold text-slate-950 transition-all hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-70">
+              <i id="lead-submit-icon" class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
+              <span id="lead-submit-text">Solicitar propuesta gratuita</span>
+            </button>
+          </form>
+
+          <!-- Confirmación visual -->
+          <div id="form-success" class="hidden py-6 text-center" role="status" aria-live="polite">
+            <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-400/10 text-emerald-400"><i class="fa-solid fa-check text-xl" aria-hidden="true"></i></span>
+            <h3 class="mt-4 text-lg font-bold text-white">¡Solicitud recibida!</h3>
+            <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-400">Gracias, <span id="success-name" class="font-semibold text-slate-200">equipo</span>. Te contactaremos en menos de 24 horas hábiles con una propuesta para tu negocio.</p>
+            <div class="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
+              <a href="https://wa.me/50760000000?text=Hola%2C%20acabo%20de%20enviar%20una%20solicitud%20desde%20la%20web" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-400">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hablar por WhatsApp
+              </a>
+              <button id="form-reset" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-300 transition-colors hover:border-cyan-400/50">
+                Enviar otra solicitud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     10. FOOTER
+     ============================================================ -->
+<footer class="border-t border-slate-800/70 bg-slate-950 py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div>
+        <a href="#inicio" class="flex items-center gap-2.5" aria-label="FríoPulse — inicio">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 text-slate-950">
+            <i class="fa-solid fa-temperature-low text-[15px]" aria-hidden="true"></i>
+          </span>
+          <span class="text-lg font-extrabold tracking-tight text-white">Frío<span class="text-cyan-400">Pulse</span></span>
+        </a>
+        <p class="mt-4 max-w-sm text-xs leading-relaxed text-slate-500">Monitorización IoT 24/7 de cámaras frigoríficas y congeladores para restaurantes, hoteles, obradores y comercios de alimentación en Panamá. Doble dispositivo redundante, sin taladrar tus equipos.</p>
+        <div class="mt-5 flex items-center gap-2">
+          <a href="https://wa.me/50760000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de FríoPulse" class="grid h-8 w-8 place-items-center rounded-lg border border-slate-800 text-slate-400 transition-colors hover:border-emerald-400/40 hover:text-emerald-400"><i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i></a>
+          <a href="mailto:hola@friopulse.com" aria-label="Correo de FríoPulse" class="grid h-8 w-8 place-items-center rounded-lg border border-slate-800 text-slate-400 transition-colors hover:border-cyan-400/40 hover:text-cyan-400"><i class="fa-regular fa-envelope text-sm" aria-hidden="true"></i></a>
+          <a href="#contacto" aria-label="Formulario de contacto" class="grid h-8 w-8 place-items-center rounded-lg border border-slate-800 text-slate-400 transition-colors hover:border-cyan-400/40 hover:text-cyan-400"><i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-slate-300">Navegación</h3>
+        <ul class="mt-4 space-y-2.5 text-xs text-slate-500">
+          <li><a href="#como-funciona" class="transition-colors hover:text-cyan-300">Cómo funciona</a></li>
+          <li><a href="#instalacion" class="transition-colors hover:text-cyan-300">Instalación</a></li>
+          <li><a href="#demo" class="transition-colors hover:text-cyan-300">Demo en vivo</a></li>
+          <li><a href="#precios" class="transition-colors hover:text-cyan-300">Precios</a></li>
+          <li><a href="#calculadora" class="transition-colors hover:text-cyan-300">Calculadora de cuota</a></li>
+          <li><a href="#faq" class="transition-colors hover:text-cyan-300">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-slate-300">Contacto</h3>
+        <ul class="mt-4 space-y-2.5 text-xs text-slate-500">
+          <li class="flex items-start gap-2.5"><i class="fa-brands fa-whatsapp mt-0.5 text-emerald-400" aria-hidden="true"></i><a href="https://wa.me/50760000000" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-slate-300">+507 6000-0000</a></li>
+          <li class="flex items-start gap-2.5"><i class="fa-regular fa-envelope mt-0.5 text-cyan-400" aria-hidden="true"></i><a href="mailto:hola@friopulse.com" class="transition-colors hover:text-slate-300">hola@friopulse.com</a></li>
+          <li class="flex items-start gap-2.5"><i class="fa-solid fa-location-dot mt-0.5 text-cyan-400" aria-hidden="true"></i><span>Ciudad de Panamá, Panamá<br />Cobertura nacional</span></li>
+          <li class="flex items-start gap-2.5"><i class="fa-regular fa-clock mt-0.5 text-cyan-400" aria-hidden="true"></i><span>Lun–Vie · 8:00 a 18:00 (EST)<br />Alertas 24/7</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800/70 pt-6 text-center sm:flex-row sm:text-left">
+      <p class="text-[11px] text-slate-600">© <span id="year">2026</span> FríoPulse. Todos los derechos reservados.</p>
+      <p class="text-[11px] text-slate-600">Monitorización de frío · Hecho en Panamá 🇵🇦</p>
+    </div>
+    <p class="mt-4 text-center text-[10px] leading-relaxed text-slate-700 sm:text-left">FríoPulse es una solución de monitorización y trazabilidad. No sustituye el mantenimiento preventivo ni las obligaciones sanitarias del establecimiento.</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     11. MODAL — VISTA PREVIA DEL REPORTE APPCC
+     ============================================================ -->
+<div id="report-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="report-title">
+  <div class="modal-panel flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-slate-950">
+    <div class="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4 sm:px-6">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-400">Documento simulado</p>
+        <h2 id="report-title" class="mt-1 text-base font-bold text-white sm:text-lg">Reporte de trazabilidad APPCC</h2>
+        <p class="mt-0.5 text-[11px] text-slate-500">Casa Panamá (ejemplo) · Semana del 1 al 7 de diciembre de 2026</p>
+      </div>
+      <button id="report-close" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-700 text-slate-400 transition-colors hover:border-slate-500 hover:text-white" aria-label="Cerrar reporte">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="nice-scroll overflow-y-auto px-5 py-5 sm:px-6">
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          <p class="text-[9px] uppercase tracking-wider text-slate-500">Equipos</p>
+          <p class="mt-1 text-lg font-bold text-white">3</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          <p class="text-[9px] uppercase tracking-wider text-slate-500">Lecturas</p>
+          <p class="mt-1 text-lg font-bold text-white">30.240</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          <p class="text-[9px] uppercase tracking-wider text-slate-500">Excursiones</p>
+          <p class="mt-1 text-lg font-bold text-white">1</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+          <p class="text-[9px] uppercase tracking-wider text-slate-500">Cumplimiento</p>
+          <p class="mt-1 text-lg font-bold text-emerald-400">99.8%</p>
+        </div>
+      </div>
+
+      <div class="mt-5 overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full min-w-[520px] text-left text-xs">
+          <thead class="bg-slate-950/80 text-[10px] uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Equipo</th>
+              <th class="px-4 py-3 font-semibold">Rango objetivo</th>
+              <th class="px-4 py-3 font-semibold">Media</th>
+              <th class="px-4 py-3 font-semibold">Excursiones</th>
+              <th class="px-4 py-3 font-semibold">Cumplimiento</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80 text-slate-300">
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Cámara de Carnes</td>
+              <td class="px-4 py-3">≤ -15.0 °C</td>
+              <td class="px-4 py-3 tabular-nums">-18.3 °C</td>
+              <td class="px-4 py-3"><span class="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">0</span></td>
+              <td class="px-4 py-3 font-semibold text-emerald-400">100%</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Lácteos y Bebidas</td>
+              <td class="px-4 py-3">+2.0 a +6.0 °C</td>
+              <td class="px-4 py-3 tabular-nums">+3.2 °C</td>
+              <td class="px-4 py-3"><span class="rounded-full bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold text-amber-300">1</span></td>
+              <td class="px-4 py-3 font-semibold text-emerald-400">99.8%</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Congelador de Mariscos</td>
+              <td class="px-4 py-3">≤ -18.0 °C</td>
+              <td class="px-4 py-3 tabular-nums">-20.5 °C</td>
+              <td class="px-4 py-3"><span class="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">0</span></td>
+              <td class="px-4 py-3 font-semibold text-emerald-400">100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-5 rounded-xl border border-slate-800 bg-slate-950/50 p-4">
+        <h3 class="text-xs font-bold text-slate-200">Incidencias registradas</h3>
+        <div class="mt-3 space-y-3 border-l border-slate-800 pl-4 text-xs">
+          <div class="relative">
+            <span class="absolute -left-[21px] top-1 h-2 w-2 rounded-full bg-amber-400"></span>
+            <p class="font-semibold text-slate-200">Puerta entreabierta · Lácteos y Bebidas</p>
+            <p class="mt-0.5 text-[11px] text-slate-500">03/12/2026 · 22:41 a 22:47 · Máx. +5.1 °C · Aviso enviado a WhatsApp y resuelto en 6 min.</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[21px] top-1 h-2 w-2 rounded-full bg-cyan-400"></span>
+            <p class="font-semibold text-slate-200">Test de redundancia · Cámara de Carnes</p>
+            <p class="mt-0.5 text-[11px] text-slate-500">05/12/2026 · Nodo A desconectado 14 min · Nodo B mantuvo el registro sin pérdida de datos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-950/40 p-4 text-[10px] leading-relaxed text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p><span class="font-semibold text-slate-300">Firmado digitalmente:</span> Ana Martínez · Gerente de operaciones</p>
+        <p class="flex items-center gap-1.5 text-emerald-400"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Registro íntegro · UTC-5</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col-reverse gap-2 border-t border-slate-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+      <button id="report-download" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-xs font-bold text-slate-950 transition-colors hover:bg-cyan-300">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Descargar ejemplo (CSV)
+      </button>
+      <button type="button" data-report-close class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-300 transition-colors hover:border-slate-500">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     12. SCRIPTS — NAVBAR, REVEAL, DEMO, CALCULADORA, FORMULARIO, MODAL
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var byId = function (id) { return document.getElementById(id); };
+
+  /* ==========================================================
+     12.1 NAVBAR — sombra al hacer scroll y menú móvil
+     ========================================================== */
+  var navbar = byId('navbar');
+  if (navbar) {
+    var onScroll = function () {
+      navbar.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  var menuBtn = byId('mobile-menu-btn');
+  var mobileMenu = byId('mobile-menu');
+  var menuIcon = byId('mobile-menu-icon');
+
+  function closeMobileMenu() {
+    if (!mobileMenu || !menuBtn || !menuIcon) return;
+    mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Abrir menú');
+    menuIcon.className = 'fa-solid fa-bars text-base';
+  }
+
+  if (menuBtn && mobileMenu && menuIcon) {
+    menuBtn.addEventListener('click', function () {
+      var isOpen = !mobileMenu.classList.contains('hidden');
+      if (isOpen) {
+        closeMobileMenu();
       } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
+        mobileMenu.classList.remove('hidden');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Cerrar menú');
+        menuIcon.className = 'fa-solid fa-xmark text-lg';
+      }
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMobileMenu);
+    });
+  }
+
+  /* ==========================================================
+     12.2 REVELADO SUAVE AL SCROLL
+     ========================================================== */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && revealEls.length) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function (el) {
+      // Solo animamos lo que arranca por debajo del pliegue para evitar parpadeos.
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.85) {
+        el.classList.add('reveal');
+        revealObserver.observe(el);
+      } else {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+
+  /* ==========================================================
+     12.3 DEMO INTERACTIVA — SIMULADOR DE TEMPERATURA
+     ========================================================== */
+  (function initDemo() {
+    var canvas = byId('demoChart');
+    var tempEl = byId('demo-temp');
+    if (!tempEl) return;
+
+    var nameEl = byId('demo-name');
+    var targetEl = byId('demo-target');
+    var statusEl = byId('demo-status');
+    var statusNoteEl = byId('demo-status-note');
+    var clockEl = byId('demo-clock');
+    var bannerEl = byId('redundancy-banner');
+    var alertEl = byId('alert-bubble');
+    var idleHTML = alertEl ? alertEl.innerHTML : '';
+
+    var scenarios = {
+      carnes: { name: 'Cámara de Carnes', base: -18, target: -18, yMin: -28, yMax: -6, label: '-18 °C' },
+      lacteos: { name: 'Cámara de Lácteos / Bebidas', base: 3, target: 3, yMin: -3, yMax: 9, label: '+3 °C' },
+      mariscos: { name: 'Congelador de Mariscos', base: -20, target: -20, yMin: -30, yMax: -10, label: '-20 °C' }
+    };
+
+    var palette = {
+      normal:    { line: '#22d3ee', fill: 'rgba(34,211,238,.08)',  label: 'Estable',           note: 'Lectura estable dentro del rango objetivo.' },
+      warning:   { line: '#fbbf24', fill: 'rgba(251,191,36,.09)',  label: 'Aviso preventivo',  note: 'Puerta abierta detectada. La temperatura empieza a subir.' },
+      critical:  { line: '#fb7185', fill: 'rgba(251,113,133,.1)',  label: 'Alerta crítica',    note: 'Fallo de compresor. Temperatura en ascenso y riesgo de merma.' },
+      redundant: { line: '#34d399', fill: 'rgba(52,211,153,.08)',  label: 'Modo redundante',   note: 'Nodo B asume el control. Trazabilidad intacta.' }
+    };
+
+    var scenarioKey = 'carnes';
+    var mode = 'normal';
+    var temp = scenarios.carnes.base;
+    var labels = [];
+    var values = [];
+    var targets = [];
+    var chart = null;
+
+    function timeLabel(date) {
+      return date.toLocaleTimeString('es-PA', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    }
+
+    function fmtTemp(value) {
+      return (value > 0 ? '+' : '') + value.toFixed(1);
+    }
+
+    function currentState() {
+      if (mode === 'compressor') return 'critical';
+      if (mode === 'door') return 'warning';
+      if (mode === 'redundancy') return 'redundant';
+      return 'normal';
+    }
+
+    function cameraName() {
+      return scenarios[scenarioKey].name;
+    }
+
+    /* --- Chart.js --- */
+    if (window.Chart && canvas) {
+      Chart.defaults.font.family = "'Inter', ui-sans-serif, sans-serif";
+      Chart.defaults.font.size = 10;
+      Chart.defaults.color = '#64748b';
+
+      chart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: 'Temperatura',
+              data: [],
+              borderColor: '#22d3ee',
+              backgroundColor: 'rgba(34,211,238,.08)',
+              borderWidth: 2.2,
+              fill: true,
+              tension: 0.38,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              pointHoverBackgroundColor: '#22d3ee',
+              pointHoverBorderColor: '#020617'
+            },
+            {
+              label: 'Objetivo',
+              data: [],
+              borderColor: 'rgba(148,163,184,.5)',
+              borderDash: [5, 5],
+              borderWidth: 1.2,
+              pointRadius: 0,
+              fill: false,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              borderColor: '#334155',
+              borderWidth: 1,
+              padding: 10,
+              displayColors: false,
+              titleColor: '#e2e8f0',
+              bodyColor: '#cbd5e1',
+              callbacks: {
+                title: function (items) { return items.length ? items[0].label : ''; },
+                label: function (ctx) {
+                  return ctx.dataset.label + ': ' + Number(ctx.parsed.y).toFixed(1) + ' °C';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: '#64748b', font: { size: 9 }, maxTicksLimit: 6, maxRotation: 0, autoSkip: true }
+            },
+            y: {
+              min: -26,
+              max: 0,
+              grid: { color: 'rgba(148,163,184,.07)' },
+              border: { display: false },
+              ticks: {
+                color: '#64748b',
+                font: { size: 9 },
+                maxTicksLimit: 6,
+                callback: function (value) { return value + ' °C'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function applyChartData() {
+      if (!chart) return;
+      var sc = scenarios[scenarioKey];
+      var p = palette[currentState()];
+      chart.data.labels = labels.slice();
+      chart.data.datasets[0].data = values.slice();
+      chart.data.datasets[0].borderColor = p.line;
+      chart.data.datasets[0].backgroundColor = p.fill;
+      chart.data.datasets[1].data = targets.slice();
+      chart.options.scales.y.min = sc.yMin;
+      chart.options.scales.y.max = sc.yMax;
+      chart.update('none');
+    }
+
+    function seedSeries() {
+      var sc = scenarios[scenarioKey];
+      var now = Date.now();
+      labels = [];
+      values = [];
+      targets = [];
+      for (var i = 23; i >= 0; i -= 1) {
+        labels.push(timeLabel(new Date(now - i * 1000)));
+        var point = sc.base + (Math.random() * 0.5 - 0.25);
+        values.push(Number(point.toFixed(2)));
+        targets.push(sc.target);
+      }
+      temp = values[values.length - 1];
+    }
+
+    function setNode(id, online, label, statusText) {
+      var dot = byId('node-' + id + '-dot');
+      var labelEl = byId('node-' + id + '-label');
+      var statusNode = byId('node-' + id + '-status');
+      if (dot) dot.className = 'node-dot ' + (online ? 'node-online' : 'node-offline');
+      if (labelEl) labelEl.textContent = label;
+      if (statusNode) {
+        statusNode.className = 'text-[10px] font-bold uppercase tracking-wider ' + (online ? 'node-online' : 'node-offline');
+        statusNode.textContent = statusText;
+      }
+    }
+
+    function updateReadout() {
+      var sc = scenarios[scenarioKey];
+      var st = currentState();
+
+      if (nameEl) nameEl.textContent = sc.name;
+      if (targetEl) targetEl.textContent = sc.label;
+      if (tempEl) tempEl.textContent = fmtTemp(temp);
+      if (clockEl) clockEl.textContent = timeLabel(new Date());
+
+      if (statusEl) {
+        statusEl.className = 'status-pill status-' + st;
+        statusEl.innerHTML = '<span class="status-dot"></span><span>' + palette[st].label + '</span>';
+      }
+      if (statusNoteEl) statusNoteEl.textContent = palette[st].note;
+      if (bannerEl) bannerEl.classList.toggle('hidden', mode !== 'redundancy');
+
+      var aOnline = mode !== 'redundancy';
+      setNode('a', aOnline, aOnline ? 'Lectura directa' : 'Sin conexión', aOnline ? 'Activo' : 'Sin señal');
+      setNode('b', true, mode === 'redundancy' ? 'Asume el control' : 'Lectura directa', 'Activo');
+    }
+
+    function alertCard(severity, title, body, action) {
+      if (!alertEl) return;
+      var now = new Date();
+      var time = now.toLocaleTimeString('es-PA', { hour: '2-digit', minute: '2-digit', hour12: false });
+      alertEl.className = 'alert-bubble alert-' + severity + ' mt-4';
+      alertEl.innerHTML =
+        '<div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-300">' +
+          '<span class="flex items-center gap-2"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> FríoPulse Alertas</span>' +
+          '<span class="font-medium normal-case tracking-normal text-slate-500">' + time + '</span>' +
+        '</div>' +
+        '<p class="mt-2 text-sm font-semibold text-slate-100">' + title + '</p>' +
+        '<p class="mt-1 text-[11px] leading-relaxed text-slate-400">' + body + '</p>' +
+        (action ? '<div class="mt-3 rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-2 text-[10px] leading-relaxed text-slate-300">' + action + '</div>' : '');
+    }
+
+    function idleAlert() {
+      if (!alertEl) return;
+      alertEl.className = 'alert-bubble alert-normal mt-4';
+      alertEl.innerHTML = idleHTML;
+    }
+
+    function applyMode(newMode, isReset) {
+      mode = newMode;
+      seedSeries();
+
+      if (mode === 'compressor') {
+        alertCard(
+          'critical',
+          'ALERTA CRÍTICA · Fallo de compresor',
+          cameraName() + ': el compresor no responde y la temperatura ya está subiendo. Riesgo de merma inminente.',
+          '<span class="font-semibold text-rose-300">Acción recomendada:</span> revisa el equipo y traslada el producto a una cámara de respaldo.'
+        );
+      } else if (mode === 'door') {
+        alertCard(
+          'warning',
+          'Aviso preventivo · Puerta abierta',
+          cameraName() + ': apertura detectada. La temperatura empieza a subir, pero todavía estás a tiempo.',
+          '<span class="font-semibold text-amber-300">Acción recomendada:</span> verifica el cierre de la puerta y evita abrirla de nuevo.'
+        );
+      } else if (mode === 'redundancy') {
+        alertCard(
+          'redundant',
+          'Redundancia activa · Nodo A sin conexión',
+          cameraName() + ': el nodo A ha dejado de responder. El nodo B asume la lectura sin interrupciones.',
+          '<span class="font-semibold text-cyan-300">Acción recomendada:</span> ninguna urgente. Revisaremos el nodo A en la próxima visita; la trazabilidad sigue intacta.'
+        );
+      } else if (isReset) {
+        alertCard(
+          'normal',
+          'Sistema restablecido',
+          cameraName() + ': vigilancia normal con doble nodo activo.',
+          '<span class="font-semibold text-emerald-300">Todo en orden:</span> las lecturas vuelven al rango objetivo.'
+        );
+      } else {
+        idleAlert();
       }
 
-      /* ----- Formulario: simulación de envío ----- */
-      const form = document.getElementById('lead-form');
-      const statusBox = document.getElementById('form-status');
-      const submitBtn = document.getElementById('submit-btn');
-      const submitText = document.getElementById('submit-text');
-      const spinner = document.getElementById('submit-spinner');
+      updateReadout();
+      applyChartData();
+    }
 
-      const showStatus = (type, message) => {
-        const styles = {
-          success: ['border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-300'],
-          error: ['border-red-500/30', 'bg-red-500/10', 'text-red-300']
-        };
-        statusBox.className = 'flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ' + (styles[type] || []).join(' ');
-        statusBox.innerHTML = message;
-        statusBox.classList.remove('hidden');
-      };
+    function tick() {
+      var sc = scenarios[scenarioKey];
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
+      if (mode === 'compressor') {
+        temp += 0.55 + Math.random() * 0.3;
+        temp = Math.min(temp, sc.yMax - 1);
+      } else if (mode === 'door') {
+        temp += 0.11 + Math.random() * 0.05;
+        temp = Math.min(temp, sc.base + 3.4);
+      } else {
+        var drift = (sc.base - temp) * 0.3;
+        temp += drift + (Math.random() - 0.5) * 0.14;
+        temp = Math.min(temp, sc.yMax - 1);
+      }
 
-        const nombre = form.nombre.value.trim();
-        const email = form.email.value.trim();
-        const privacidad = form.privacidad.checked;
-        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      labels.push(timeLabel(new Date()));
+      values.push(Number(temp.toFixed(2)));
+      targets.push(sc.target);
 
-        if (!nombre || !emailOk || !privacidad) {
-          showStatus('error',
-            '<svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>' +
-            '<span>Revisa los campos obligatorios: nombre, un email válido y la aceptación de privacidad.</span>');
-          return;
+      if (labels.length > 30) {
+        labels.shift();
+        values.shift();
+        targets.shift();
+      }
+
+      applyChartData();
+      updateReadout();
+    }
+
+    // Escenarios
+    document.querySelectorAll('[data-scenario]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        scenarioKey = btn.getAttribute('data-scenario');
+        document.querySelectorAll('[data-scenario]').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        mode = 'normal';
+        seedSeries();
+        idleAlert();
+        updateReadout();
+        applyChartData();
+      });
+    });
+
+    // Botones de simulación
+    document.querySelectorAll('[data-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var newMode = btn.getAttribute('data-mode');
+        if (newMode === 'normal') {
+          applyMode('normal', true);
+        } else {
+          applyMode(newMode, false);
+        }
+      });
+    });
+
+    // Arranque
+    seedSeries();
+    idleAlert();
+    updateReadout();
+    applyChartData();
+    window.setInterval(tick, 1000);
+  })();
+
+  /* ==========================================================
+     12.4 CALCULADORA DE CUOTA
+     ========================================================== */
+  (function initCalculator() {
+    var slider = byId('calc-slider');
+    if (!slider) return;
+
+    var countEl = byId('calc-count');
+    var totalEl = byId('calc-total');
+    var perEl = byId('calc-per');
+    var annualEl = byId('calc-annual');
+    var savingsEl = byId('calc-savings');
+    var protectionEl = byId('calc-protection');
+    var planButtons = Array.prototype.slice.call(document.querySelectorAll('[data-plan]'));
+    var plan = 'committed';
+
+    var FIRST_COMMITTED = 29.9;
+    var EXTRA_COMMITTED = 19.9;
+    var FIRST_FLEX = 39.9;
+    var EXTRA_FLEX = 29.9;
+    var TYPICAL_LOSS = 1500;
+
+    function money(value) {
+      return '$' + value.toFixed(2);
+    }
+
+    function update() {
+      var n = parseInt(slider.value, 10) || 1;
+      var total = plan === 'committed'
+        ? FIRST_COMMITTED + (n - 1) * EXTRA_COMMITTED
+        : FIRST_FLEX + (n - 1) * EXTRA_FLEX;
+      var flexTotal = FIRST_FLEX + (n - 1) * EXTRA_FLEX;
+      var savings = flexTotal - total;
+
+      if (countEl) countEl.textContent = n + (n === 1 ? ' nevera' : ' neveras');
+      if (totalEl) totalEl.textContent = money(total);
+      if (perEl) perEl.textContent = '≈ ' + money(total / n) + ' por nevera al mes';
+      if (annualEl) annualEl.textContent = money(total * 12);
+      if (savingsEl) savingsEl.textContent = savings > 0.01 ? money(savings) + ' / mes' : '—';
+
+      var months = Math.max(1, Math.round(TYPICAL_LOSS / total));
+      if (protectionEl) {
+        protectionEl.innerHTML =
+          '<i class="fa-solid fa-shield-halved mt-0.5 text-emerald-400" aria-hidden="true"></i>' +
+          '<span>Una sola avería evitada (~' + money(TYPICAL_LOSS) + ' en merma) equivale a <strong class="text-emerald-300">' +
+          months + ' meses</strong> de tu cuota.</span>';
+      }
+
+      var pct = ((n - 1) / (parseInt(slider.max, 10) - 1)) * 100;
+      slider.style.setProperty('--fill', pct + '%');
+    }
+
+    slider.addEventListener('input', update);
+
+    planButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        plan = btn.getAttribute('data-plan');
+        planButtons.forEach(function (b) {
+          var active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-cyan-400', active);
+          b.classList.toggle('text-slate-950', active);
+          b.classList.toggle('text-slate-400', !active);
+          b.classList.toggle('hover:text-white', !active);
+        });
+        update();
+      });
+    });
+
+    var applyBtn = byId('calc-apply');
+    if (applyBtn) {
+      applyBtn.addEventListener('click', function () {
+        var n = parseInt(slider.value, 10) || 1;
+        var select = byId('lead-fridges');
+        if (select) {
+          select.value = n <= 8 ? String(n) : (n <= 12 ? '9-12' : '13+');
+        }
+        var success = byId('form-success');
+        var leadForm = byId('lead-form');
+        if (success && leadForm && !success.classList.contains('hidden')) {
+          success.classList.add('hidden');
+          leadForm.classList.remove('hidden');
+        }
+        var contactSection = byId('contacto');
+        if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var card = byId('lead-form-card');
+        if (card) {
+          card.classList.remove('flash-highlight');
+          void card.offsetWidth;
+          card.classList.add('flash-highlight');
+        }
+      });
+    }
+
+    update();
+  })();
+
+  /* ==========================================================
+     12.5 FORMULARIO DE CONTACTO — VALIDACIÓN Y CONFIRMACIÓN
+     ========================================================== */
+  (function initLeadForm() {
+    var form = byId('lead-form');
+    if (!form) return;
+
+    var fields = {
+      name: { input: byId('lead-name'), error: byId('error-name') },
+      business: { input: byId('lead-business'), error: byId('error-business') },
+      fridges: { input: byId('lead-fridges'), error: byId('error-fridges') },
+      contact: { input: byId('lead-contact'), error: byId('error-contact') }
+    };
+
+    function showError(key, message) {
+      var field = fields[key];
+      if (!field.input || !field.error) return;
+      field.input.classList.add('input-error');
+      field.input.setAttribute('aria-invalid', 'true');
+      field.error.textContent = message;
+      field.error.classList.remove('hidden');
+    }
+
+    function clearError(key) {
+      var field = fields[key];
+      if (!field.input || !field.error) return;
+      field.input.classList.remove('input-error');
+      field.input.removeAttribute('aria-invalid');
+      field.error.textContent = '';
+      field.error.classList.add('hidden');
+    }
+
+    function clearAll() {
+      Object.keys(fields).forEach(clearError);
+    }
+
+    Object.keys(fields).forEach(function (key) {
+      var input = fields[key].input;
+      if (!input) return;
+      input.addEventListener('input', function () { clearError(key); });
+      input.addEventListener('change', function () { clearError(key); });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      clearAll();
+
+      var valid = true;
+      var name = fields.name.input ? fields.name.input.value.trim() : '';
+      var business = fields.business.input ? fields.business.input.value.trim() : '';
+      var fridges = fields.fridges.input ? fields.fridges.input.value : '';
+      var contact = fields.contact.input ? fields.contact.input.value.trim() : '';
+
+      if (name.length < 2) {
+        showError('name', 'Escribe tu nombre (mínimo 2 caracteres).');
+        valid = false;
+      }
+
+      if (business.length < 2) {
+        showError('business', 'Indica el nombre de tu negocio o restaurante.');
+        valid = false;
+      }
+
+      if (!fridges) {
+        showError('fridges', 'Selecciona cuántas neveras o cámaras tienes.');
+        valid = false;
+      }
+
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      var digits = contact.replace(/\D/g, '');
+      var isEmail = emailPattern.test(contact);
+      var isPhone = /^[+()\d\s.\-]+$/.test(contact) && digits.length >= 7 && digits.length <= 15;
+
+      if (!contact || (!isEmail && !isPhone)) {
+        showError('contact', 'Introduce un WhatsApp, teléfono o correo válido.');
+        valid = false;
+      }
+
+      if (!valid) {
+        var firstInvalid = form.querySelector('.input-error');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var submitBtn = byId('lead-submit');
+      var submitIcon = byId('lead-submit-icon');
+      var submitText = byId('lead-submit-text');
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitIcon) submitIcon.className = 'fa-solid fa-circle-notch fa-spin text-xs';
+      if (submitText) submitText.textContent = 'Enviando solicitud...';
+
+      window.setTimeout(function () {
+        var firstName = name.split(' ')[0] || 'equipo';
+        var successName = byId('success-name');
+        if (successName) successName.textContent = firstName;
+
+        form.classList.add('hidden');
+        var success = byId('form-success');
+        if (success) {
+          success.classList.remove('hidden');
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        /* Estado de carga */
-        submitBtn.disabled = true;
-        submitText.textContent = 'Enviando...';
-        spinner.classList.remove('hidden');
-        statusBox.classList.add('hidden');
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitIcon) submitIcon.className = 'fa-solid fa-paper-plane text-xs';
+        if (submitText) submitText.textContent = 'Solicitar propuesta gratuita';
+      }, 900);
+    });
 
-        /* Simulación de petición al servidor */
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitText.textContent = 'Solicitar Demo';
-          spinner.classList.add('hidden');
-          showStatus('success',
-            '<svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>' +
-            '<span>¡Gracias, ' + nombre.replace(/</g, '&lt;') + '! Hemos recibido tu solicitud y te contactaremos en menos de 24 h.</span>');
-          form.reset();
-        }, 1400);
+    var resetBtn = byId('form-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        clearAll();
+        form.classList.remove('hidden');
+        var success = byId('form-success');
+        if (success) success.classList.add('hidden');
+        if (fields.name.input) fields.name.input.focus();
       });
-    })();
-  </script>
+    }
+  })();
+
+  /* ==========================================================
+     12.6 MODAL DEL REPORTE APPCC + DESCARGA CSV
+     ========================================================== */
+  (function initReportModal() {
+    var modal = byId('report-modal');
+    if (!modal) return;
+
+    var openBtn = byId('report-open');
+    var closeBtn = byId('report-close');
+    var lastFocused = null;
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+    modal.querySelectorAll('[data-report-close]').forEach(function (btn) {
+      btn.addEventListener('click', closeModal);
+    });
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    var downloadBtn = byId('report-download');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', function () {
+        var rows = [
+          ['Equipo', 'Rango objetivo', 'Media', 'Excursiones', 'Cumplimiento'],
+          ['Cámara de Carnes', '<= -15.0 C', '-18.3 C', '0', '100%'],
+          ['Lácteos y Bebidas', '+2.0 a +6.0 C', '+3.2 C', '1', '99.8%'],
+          ['Congelador de Mariscos', '<= -18.0 C', '-20.5 C', '0', '100%']
+        ];
+        var csv = rows.map(function (row) {
+          return row.map(function (cell) { return '"' + String(cell).replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\r\n');
+
+        var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'friopulse-ejemplo-reporte-appcc.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    }
+  })();
+
+  /* ==========================================================
+     12.7 AÑO DINÁMICO DEL FOOTER
+     ========================================================== */
+  var yearEl = byId('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+})();
+</script>
+
 </body>
 </html>
